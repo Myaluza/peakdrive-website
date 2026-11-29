@@ -53,7 +53,7 @@ export const site = {
   apkSha256: "773174c22ed59c5d8c63e287a06ff905a78131eedf852cfd80c64414334f2978",
 
   // Keep in sync with the date the legal copy was last edited.
-  lastUpdated: "23 November 2026",
+  lastUpdated: "29 November 2026",
 
   // The single statement of coverage on this site — the home page reads these
   // flags rather than restating coverage in prose.
@@ -81,6 +81,10 @@ export const plusPlans = [
   { period: "1 week", priceRand: 15 },
   { period: "1 month", priceRand: 50 },
 ];
+
+// The monthly subscription (Play product plus_monthly, base plan "monthly"),
+// which renews until cancelled in Google Play. Must match the Play Console.
+export const plusSubscription = { priceRand: 45 };
 
 export const emailLink = `mailto:${site.supportEmail}`;
 

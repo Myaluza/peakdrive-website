@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import LegalPage from "../components/LegalPage";
 import type { TocItem } from "../components/LegalPage";
-import { site, emailLink, plusPlans } from "../data/site";
+import { site, emailLink, plusPlans, plusSubscription } from "../data/site";
 import "../styles/legal.css";
 
 const toc: TocItem[] = [
@@ -101,8 +101,8 @@ export default function Terms() {
         {site.appName} is free to use and supported by ads. The free tier keeps the live surge map,
         the events list, event alerts, live reports, community submissions and verification, and the
         shift log. Phanda Plus adds the features listed on the <Link to="/plus">Phanda Plus</Link>{" "}
-        page, such as the shift planner and earnings insights. Plus can be given free (below), and
-        isn&rsquo;t on sale yet. When it goes on sale, these terms will apply to buying it:
+        page, such as the shift planner and earnings insights. Plus can also be given free (below).
+        These terms apply to buying it:
       </p>
       <ul>
         <li>
@@ -121,21 +121,27 @@ export default function Terms() {
               </strong>
             </span>
           ))}
-          , paid when you choose the plan. Google Play shows the final price before you pay.
-          We&rsquo;ll show any price change in the app before it applies to you.
+          , paid once as a pass, or <strong>R{plusSubscription.priceRand} a month</strong> as a
+          subscription. Google Play shows the final price before you pay. We&rsquo;ll show any price
+          change in the app before it applies to you, and Google Play tells subscribers before a new
+          price is charged.
         </li>
         <li>
-          <strong>No auto-renew.</strong> Each plan is a single purchase, not a subscription. Plus
-          runs for the period you choose and then stops. You&rsquo;re never charged for a new period
-          unless you choose and pay for it.
+          <strong>Passes and the subscription.</strong> A pass is a single purchase: Plus runs for
+          the day, week or month you chose and then stops, and you&rsquo;re never charged again for
+          it. The monthly subscription renews automatically and Google Play charges you each month
+          until you cancel it. You can cancel at any time in Google Play; Plus then runs until the
+          end of the month you paid for and isn&rsquo;t charged again. While a subscription is
+          running, passes aren&rsquo;t sold. If a renewal payment fails, Google Play may give you a
+          short time to fix it before Plus stops.
         </li>
         <li>
           <strong>Refunds.</strong> Plus starts as soon as Google confirms your payment. You can ask
           for a refund through Google Play, under Google Play&rsquo;s refund policy. If a purchase
-          is refunded, we may remove the Plus time it bought. This doesn&rsquo;t limit any right you
-          have under the Consumer Protection Act or the Electronic Communications and Transactions
-          Act. If you&rsquo;re charged but Plus doesn&rsquo;t switch on, contact us and we&rsquo;ll
-          put it right.
+          is refunded, we may remove the Plus time it bought, and a refunded subscription ends
+          straight away. This doesn&rsquo;t limit any right you have under the Consumer Protection
+          Act or the Electronic Communications and Transactions Act. If you&rsquo;re charged but
+          Plus doesn&rsquo;t switch on, contact us and we&rsquo;ll put it right.
         </li>
         <li>
           <strong>Plus given free.</strong> Each new account gets 7 days of Plus when it signs up,

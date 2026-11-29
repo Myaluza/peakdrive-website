@@ -318,8 +318,8 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Google</strong> — Maps (map display &amp; geocoding), AdMob (ads), Analytics
-          (usage measurement), Firebase Cloud Messaging (push delivery), Google Sign-In and, once
-          Plus is on sale, Google Play billing (payments for Plus, see section 10).
+          (usage measurement), Firebase Cloud Messaging (push delivery), Google Sign-In and Google
+          Play billing (payments for Plus, see section 10).
         </li>
         <li>
           <strong>Anthropic</strong> — automated screening of events you submit.
@@ -511,8 +511,7 @@ export default function Privacy() {
 
       <h2 id="plus">10. Phanda Plus and payments</h2>
       <p>
-        Plus can be given free, and isn&rsquo;t on sale yet. When it goes on sale, you&rsquo;ll buy
-        it in the app installed from Google Play, through{" "}
+        Plus can be given free, or bought in the app installed from Google Play, through{" "}
         <strong>Google Play&rsquo;s billing</strong>. Google processes the payment under its own
         terms and privacy policy. You pay Google, not us, so we never see or keep your card number
         or bank details. We keep only:
@@ -522,6 +521,11 @@ export default function Privacy() {
           a record of each <strong>purchase</strong>: the plan, the amount, when it was made,
           whether it went through, and Google&rsquo;s order reference for it, which we check with
           Google before switching Plus on;
+        </li>
+        <li>
+          for a <strong>subscription</strong>, what Google tells us about it: whether it&rsquo;s
+          running, cancelled, refunded or waiting for a failed payment to be fixed, when the month
+          you paid for ends, and whether it will renew, so we can keep your Plus in step with it;
         </li>
         <li>
           a record of each <strong>free gift</strong> of Plus: whether it was your free first week

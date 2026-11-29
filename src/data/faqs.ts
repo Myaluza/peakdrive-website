@@ -160,6 +160,12 @@ export const faqs: Faq[] = [
     answer:
       "The red SOS button on the map opens your phone app ready to call the police (10111), 112 or an ambulance (10177). It can also send someone a map link to where you are, through any app you choose, or straight to your trusted contact on WhatsApp if you've added one in Safety. Phanda never calls anyone for you and doesn't keep your location from it. It's free for everyone.",
   },
+  {
+    id: 25,
+    question: "How do I pay for Phanda Plus?",
+    answer:
+      "Open Phanda Plus from the menu in the Phanda app from Google Play. Pay once for a day, week or month, or subscribe monthly. A pass doesn't renew. The subscription renews every month until you cancel it in Google Play, under Payments & subscriptions, and after cancelling you keep Plus until the end of the month you paid for. Google Play takes the payment and shows the price first, so Phanda never sees your card. Refunds go through Google Play.",
+  },
 ];
 
 export default faqs;
