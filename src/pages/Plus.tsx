@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import LegalPage from "../components/LegalPage";
-import { site, plusPlans } from "../data/site";
+import { site, plusPlans, plusSubscription } from "../data/site";
 import "../styles/legal.css";
 
 // Information only. Plus is bought in the app, through Google Play's own
@@ -95,24 +95,31 @@ export default function Plus() {
           <tbody>
             {plusPlans.map((p) => (
               <tr key={p.period}>
-                <td>{p.period}</td>
+                <td>{p.period}, paid once</td>
                 <td>R{p.priceRand}</td>
               </tr>
             ))}
+            <tr>
+              <td>Monthly subscription, renews each month</td>
+              <td>R{plusSubscription.priceRand} a month</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <p>
-        Plans don&rsquo;t auto-renew. When a day, week or month runs out, Plus stops until you
-        choose another one.
+        A pass doesn&rsquo;t renew: when a day, week or month runs out, Plus stops until you choose
+        another one. The monthly subscription renews every month until you cancel it in Google Play,
+        and after cancelling you keep Plus until the end of the month you paid for. While a
+        subscription is running, passes aren&rsquo;t offered.
       </p>
 
       <h2 id="paying">How to pay</h2>
       <p>
-        When Plus goes on sale, you&rsquo;ll buy it in the {site.appName} app from Google Play,
+        You buy Plus in the {site.appName} app from Google Play, under Phanda Plus in the menu,
         through Google Play&rsquo;s own checkout. Google handles the payment, so {site.appName}{" "}
-        never sees your card details. Each plan is a single purchase, not a subscription or a debit
-        order.
+        never sees your card details. A pass is a single purchase. The subscription is charged by
+        Google Play each month; you can cancel it at any time in Google Play, under Payments &amp;
+        subscriptions, or from Phanda Plus in the app.
       </p>
 
       <h2 id="earn">Earn ad-free time for free</h2>
