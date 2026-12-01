@@ -75,16 +75,17 @@ export const site = {
 };
 
 // Phanda Plus prices, paid in the Play Store app through Google Play billing. Read by the /plus page
-// and Terms §6 so the two can't quote different prices.
+// and Terms §6 so the two can't quote different prices. These are what a driver pays, VAT
+// included: Play Console takes the price before VAT and rounds the total to .99.
 export const plusPlans = [
-  { period: "1 day", priceRand: 5 },
-  { period: "1 week", priceRand: 15 },
-  { period: "1 month", priceRand: 50 },
+  { period: "1 day", priceRand: 4.99 },
+  { period: "1 week", priceRand: 14.99 },
+  { period: "1 month", priceRand: 49.99 },
 ];
 
 // The monthly subscription (Play product plus_monthly, base plan "monthly"),
 // which renews until cancelled in Google Play. Must match the Play Console.
-export const plusSubscription = { priceRand: 45 };
+export const plusSubscription = { priceRand: 49.99 };
 
 export const emailLink = `mailto:${site.supportEmail}`;
 
