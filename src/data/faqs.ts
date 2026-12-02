@@ -146,7 +146,7 @@ export const faqs: Faq[] = [
     id: 22,
     question: "How do I see more about an event?",
     answer:
-      "Tap an event's name, or Details, in the events sheet. In the shift planner, press and hold a surge. Tapping a surge alert opens them too. You'll see what the event is, when it starts and finishes and whether the finish time is confirmed or estimated, the surge window, the venue and address, how busy drivers found the venue before, and how many drivers are going. With Phanda Plus you also get a verdict, Worth it, Maybe or Probably skip, with the reasons behind it and what your own shifts earned during surges there. Without Plus or ad-free time, an ad may show before the details open, but never when you come from an alert.",
+      "Tap an event's name, or Details, in the events sheet. In the shift planner, press and hold a surge. Tapping a surge alert opens them too. You'll see what the event is, when it starts and finishes, the surge window, the venue and address, how busy drivers found the venue before, and how many drivers are going. With Phanda Plus you also get a verdict, Worth it, Maybe or Probably skip, with the reasons behind it and what your own shifts earned during surges there. Without Plus or ad-free time, an ad may show before the details open, but never when you come from an alert.",
   },
   {
     id: 23,
