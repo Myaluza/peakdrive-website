@@ -14,7 +14,7 @@ export default function Plus() {
     <LegalPage
       title="Phanda Plus"
       seoTitle={`Phanda Plus · ${site.appName}`}
-      description={`${site.appName} Plus: the shift planner, a worth-it verdict on each event, earnings insights, a 90-minute surge alert, offline use and no ads. Your first week is free.`}
+      description={`${site.appName} Plus: the shift planner, a worth-it verdict on each event, earnings insights, a 90-minute event alert, offline use and no ads. Your first week is free.`}
       path="/plus"
       showUpdated={false}
     >
@@ -30,10 +30,9 @@ export default function Plus() {
 
       <h2 id="free">What&rsquo;s free for everyone</h2>
       <ul>
-        <li>The live map with surge circles, and the list of what&rsquo;s on.</li>
+        <li>The live map with busy circles, and the list of what&rsquo;s on.</li>
         <li>
-          An alert an hour before an event ends, and another as the surge starts if you&rsquo;re
-          nearby.
+          An alert an hour before an event ends, and another as it gets busy if you&rsquo;re nearby.
         </li>
         <li>Other drivers&rsquo; live reports of where it&rsquo;s busy or dead.</li>
         <li>Your shift and earnings log, with this week&rsquo;s totals and your best hours.</li>
@@ -42,8 +41,8 @@ export default function Plus() {
       <h2 id="included">What Plus adds</h2>
       <ul>
         <li>
-          <strong>Shift planner.</strong> Every surge until 06:00 on one timeline, so you pick when
-          to start instead of chasing whatever comes next.
+          <strong>Shift planner.</strong> Every busy window until 06:00 on one timeline, so you pick
+          when to start instead of chasing whatever comes next.
         </li>
         <li>
           <strong>Is it worth it?</strong> On each event&rsquo;s details, a verdict (Worth it, Maybe
@@ -52,11 +51,11 @@ export default function Plus() {
         </li>
         <li>
           <strong>Earnings insights.</strong> Which parts of your week pay, the hours that
-          don&rsquo;t, the last four weeks, what each trip earns, and surge shifts against quiet
-          ones. Worked out on your phone; your earnings are never sent to us.
+          don&rsquo;t, the last four weeks, what each trip earns, and shifts in busy windows against
+          quiet ones. Worked out on your phone; your earnings are never sent to us.
         </li>
         <li>
-          <strong>A 90-minute heads-up</strong> before each surge, on top of the free alerts.
+          <strong>A 90-minute heads-up</strong> before each busy window, on top of the free alerts.
         </li>
         <li>
           <strong>Quiet hours and a distance limit</strong> for your early alerts.

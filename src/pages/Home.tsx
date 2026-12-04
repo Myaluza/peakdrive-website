@@ -64,11 +64,11 @@ const liveCityNames = (() => {
 const steps = [
   {
     title: "Open the live map",
-    body: "Phanda tracks concerts, matches, festivals, airport arrivals and club closing times, and drops surge zones on the map.",
+    body: "Phanda tracks concerts, matches, festivals, airport arrivals and club closing times, and drops busy circles on the map.",
   },
   {
     title: "Spot demand before it spikes",
-    body: "Surge circles appear 10 to 30 minutes before an event lets out, earlier for busier ones. The colour shows how busy it should be, and the size shows the area it covers.",
+    body: "Busy circles appear 10 to 30 minutes before an event lets out, earlier for busier ones. The colour shows how busy we expect it to be, and the size shows the area it covers.",
   },
   {
     title: "Position, and earn",
@@ -86,12 +86,12 @@ const features = [
   {
     icon: <CalendarIcon />,
     title: "Plan your shift around what's on",
-    body: "See when concerts, matches and festivals should finish and how busy each could get. With Plus, the shift planner puts every surge until 06:00 on one timeline. Some finish times are estimates.",
+    body: "See when concerts, matches and festivals should finish and how busy each could get. With Plus, the shift planner puts every busy window until 06:00 on one timeline. Some finish times are estimates.",
   },
   {
     icon: <BellIcon />,
     title: "Get there in time",
-    body: "Get a heads-up an hour before an event ends, a second alert as the surge starts if you're nearby, and a warning a few hours before rain.",
+    body: "Get a heads-up an hour before an event ends, a second as it gets busy if you're nearby, and a warning a few hours before rain.",
   },
   {
     icon: <PeopleIcon />,
@@ -101,12 +101,12 @@ const features = [
   {
     icon: <WalletIcon />,
     title: "See what you really earned",
-    body: "Log your shifts and earnings for free. With Plus, see which parts of your week pay and how surge shifts compare with quiet ones. The log stays on your phone.",
+    body: "Log your shifts and earnings for free. With Plus, see which parts of your week pay and how shifts in busy windows compare with quiet ones. The log stays on your phone.",
   },
   {
     icon: <OfflineIcon />,
     title: "Keep going when signal drops",
-    body: "With Plus or ad-free time, your last surge map keeps working on your phone.",
+    body: "With Plus or ad-free time, your last map keeps working on your phone.",
   },
 ];
 
@@ -120,7 +120,7 @@ const legend = [
 export default function Home() {
   return (
     <>
-      <Seo title={`${site.appName}: surge map for e-hailing drivers in Durban`} path="/" />
+      <Seo title={`${site.appName}: event map for e-hailing drivers in Durban`} path="/" />
       <JsonLd data={appJsonLd} />
 
       {/* Hero */}
@@ -152,7 +152,7 @@ export default function Home() {
 
           <Phone
             src="/screenshots/surge-circle.jpg"
-            alt="Phanda app at night showing a live surge circle over King Shaka International Airport, north of Durban"
+            alt="Phanda app at night showing a busy circle over King Shaka International Airport, north of Durban"
             priority
           />
         </div>
@@ -170,13 +170,13 @@ export default function Home() {
               <span className="eyebrow">See it in action</span>
               <h2>The events that move demand, in one view</h2>
               <p>
-                Phanda lists what's on today with a demand rating and finish time, and drops a surge
-                circle on the map as each one is about to let out, so you can be there when the
-                requests start.
+                Phanda lists what's on today with a demand rating and finish time, and drops a busy
+                circle on the map as each one is about to let out, so you can be there when requests
+                are likely to start.
               </p>
               <h3>What the circle colours mean</h3>
               <p>
-                Colour shows expected demand. Size shows the ground the surge covers, so an airport
+                Colour shows expected demand. Size shows the ground the crowd covers, so an airport
                 looks wide and a small bar looks tight.
               </p>
               <div className="legend">
