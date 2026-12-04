@@ -77,17 +77,17 @@ export default function Privacy() {
                 against your device while Location is switched on.
               </td>
               <td>
-                To centre the map on you and show nearby surge zones, and to work out how long you'd
-                need to reach an event so a surge alert arrives in time to be useful. We keep only
-                your latest approximate position — never a history of where you've been — and it is
-                deleted the moment you switch Location off, or after 7 days without an update.
+                To centre the map on you and show nearby busy circles, and to work out how long
+                you'd need to reach an event so an event alert arrives in time to be useful. We keep
+                only your latest approximate position — never a history of where you've been — and
+                it is deleted the moment you switch Location off, or after 7 days without an update.
               </td>
             </tr>
             <tr>
               <td>Community submissions</td>
               <td>
-                Events you submit, the verification votes you cast, and your ratings of how busy a
-                surge actually turned out to be. Where you place a pin when submitting an event,
+                Events you submit, the verification votes you cast, and your ratings of how busy an
+                event actually turned out to be. Where you place a pin when submitting an event,
                 that location is saved with the submission.
               </td>
               <td>
@@ -99,7 +99,7 @@ export default function Privacy() {
               <td>Contributors leaderboard</td>
               <td>
                 Your display name and the points you earn by contributing — submitting and verifying
-                events, and rating how busy a surge turned out.
+                events, and rating how busy an event turned out.
               </td>
               <td>
                 To credit the drivers who keep the map accurate. Other signed-in users see your
@@ -130,8 +130,8 @@ export default function Privacy() {
                 to that event. You can skip the prompt, and skipping is recorded as a skip.
               </td>
               <td>
-                To measure whether a predicted surge was real, which is how the predictions get
-                better. Answers are also averaged per venue and shown to other drivers as a
+                To measure whether a predicted busy window was real, which is how the predictions
+                get better. Answers are also averaged per venue and shown to other drivers as a
                 venue&rsquo;s track record (&ldquo;usually busy&rdquo;), but only once at least
                 three different drivers have rated it, and never with who said what.
               </td>
@@ -144,7 +144,7 @@ export default function Privacy() {
               </td>
               <td>
                 To show other drivers how many are heading to the same place, so you can judge
-                whether a surge is worth chasing. Other drivers, and the organiser of an event
+                whether an event is worth the drive. Other drivers, and the organiser of an event
                 listed by its organiser, see only the count, never who.
               </td>
             </tr>
@@ -218,8 +218,8 @@ export default function Privacy() {
                 Location is on — the latest approximate position described above.
               </td>
               <td>
-                To send surge alerts for your city, and the alert as a surge starts only when you're
-                close by.
+                To send event alerts for your city, and the alert as an event gets busy only when
+                you're close by.
               </td>
             </tr>
             <tr>
@@ -231,7 +231,7 @@ export default function Privacy() {
               <td>Usage analytics</td>
               <td>
                 The name of an action you take (for example opening the app, submitting an event or
-                rating a surge), the city you have selected, and a random identifier generated on
+                rating an event), the city you have selected, and a random identifier generated on
                 your device — via Google Analytics. Not your account, not your email, not your
                 location.
               </td>
@@ -264,14 +264,14 @@ export default function Privacy() {
 
       <h2 id="how-we-use">3. How we use your information</h2>
       <ul>
-        <li>Operate the live surge map and event feed.</li>
+        <li>Operate the live event map and event feed.</li>
         <li>Authenticate you and keep your account secure.</li>
         <li>
           Send the notifications you've enabled, timed — where you've enabled Location — to how long
           it would take you to reach the event.
         </li>
         <li>Run community event submission and verification.</li>
-        <li>Improve our demand estimates using drivers' ratings of past surges.</li>
+        <li>Improve our demand estimates using drivers' ratings of past events.</li>
         <li>Show ads on the free tier.</li>
         <li>
           Measure which features are used, so we fix what&rsquo;s broken rather than guessing —
@@ -409,11 +409,11 @@ export default function Privacy() {
         <li>
           The <strong>name of an action</strong> — one of a short fixed list such as opening the
           app, signing in, selecting a city, submitting or confirming an event, tapping
-          &ldquo;I&rsquo;m going&rdquo;, or answering one of the post-surge questions.
+          &ldquo;I&rsquo;m going&rdquo;, or answering one of the after-event questions.
         </li>
         <li>
           A little context about that action: the city you selected, whether a submission was
-          accepted, the rating you gave a surge, or how long you waited.
+          accepted, the rating you gave an event, or how long you waited.
         </li>
         <li>
           A <strong>random identifier</strong> created on your device the first time the app runs,
@@ -438,7 +438,7 @@ export default function Privacy() {
       <h2 id="location">8. Location data</h2>
       <p>
         We use your location for the things below. First, to centre the map on you and show nearby
-        surge zones while you're using the app — that use is live and nothing is retained.
+        busy circles while you're using the app — that use is live and nothing is retained.
       </p>
       <p>
         Second, when you <strong>submit an event</strong>, the screen opens with a map pin already
@@ -452,10 +452,10 @@ export default function Privacy() {
       </p>
       <p>
         Third, if you have both Location and Notifications switched on, we store your{" "}
-        <strong>latest approximate position</strong> against your device so the alert as a surge
-        starts only reaches drivers close enough to get there in time, and so a danger warning only
-        reaches drivers within 3 km of it. Without it you still get the alert an hour before, which
-        goes to every driver in the city, but not the other two.
+        <strong>latest approximate position</strong> against your device so the alert as an event
+        gets busy only reaches drivers close enough to get there in time, and so a danger warning
+        only reaches drivers within 3 km of it. Without it you still get the alert an hour before,
+        which goes to every driver in the city, but not the other two.
       </p>
       <p>
         Fourth, when you <strong>report danger</strong>, your position at that moment, rounded to
@@ -487,7 +487,7 @@ export default function Privacy() {
         </li>
       </ul>
       <p>
-        The app still works with Location off — you simply pick your city manually, and surge alerts
+        The app still works with Location off — you simply pick your city manually, and event alerts
         fall back to a fixed lead time rather than one based on your distance.
       </p>
 
@@ -581,7 +581,7 @@ export default function Privacy() {
           delete your account.
         </li>
         <li>
-          <strong>Ride reports and surge ratings</strong> — kept while your account exists, and
+          <strong>Ride reports and event ratings</strong> — kept while your account exists, and
           deleted with it. They are retained rather than expired because their whole purpose is a
           demand history that outlives the individual events.
         </li>

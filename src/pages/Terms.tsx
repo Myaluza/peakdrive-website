@@ -47,7 +47,7 @@ export default function Terms() {
 
       <h2 id="service">3. The service</h2>
       <p>
-        {site.appName} tracks local events and displays &ldquo;surge zones&rdquo; on a map to help
+        {site.appName} tracks local events and displays &ldquo;busy circles&rdquo; on a map to help
         you anticipate demand. It also lets drivers submit and verify events and view a leaderboard.
         Features and supported cities may change over time.
       </p>
@@ -62,7 +62,7 @@ export default function Terms() {
 
       <h2 id="no-guarantee">4. No guarantee of demand or earnings</h2>
       <p>
-        Surge zones, expected-demand levels and event finish times are{" "}
+        Busy circles, busy windows, expected-demand levels and event finish times are{" "}
         <strong>estimates and predictions</strong>, generated in part by automated and AI-based
         processing of third-party data. They may be inaccurate, incomplete or out of date.{" "}
         {site.appName} does <strong>not guarantee</strong> ride requests, demand, income or any
@@ -98,8 +98,8 @@ export default function Terms() {
 
       <h2 id="membership">6. Phanda Plus</h2>
       <p>
-        {site.appName} is free to use and supported by ads. The free tier keeps the live surge map,
-        the events list, event alerts, live reports, community submissions and verification, and the
+        {site.appName} is free to use and supported by ads. The free tier keeps the live map, the
+        events list, event alerts, live reports, community submissions and verification, and the
         shift log. Phanda Plus adds the features listed on the <Link to="/plus">Phanda Plus</Link>{" "}
         page, such as the shift planner and earnings insights. Plus can also be given free (below).
         These terms apply to buying it:

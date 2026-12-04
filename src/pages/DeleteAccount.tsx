@@ -60,7 +60,7 @@ export default function DeleteAccount() {
           your event organiser profile (organisation name, contact details, website and description)
           and the events you listed, if you used {site.appName} as an organiser;
         </li>
-        <li>your ride reports, live reports and surge ratings;</li>
+        <li>your ride reports, live reports and event ratings;</li>
         <li>your invite code and the record of who invited you;</li>
         <li>your Phanda credit ledger and any ad-free time you were granted;</li>
         <li>

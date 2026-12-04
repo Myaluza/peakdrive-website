@@ -20,31 +20,31 @@ export const faqs: Faq[] = [
     id: 1,
     question: "How does Phanda work?",
     answer:
-      "We track events across your city and work out when each one lets out. That moment — a stadium emptying, a flight landing, a club closing — is when a crowd needs rides all at once. The map shows you where those moments are about to happen so you can already be there, instead of driving towards a surge that's over by the time you arrive.",
+      "We track events across your city and work out when each one lets out. That moment — a stadium emptying, a flight landing, a club closing — is when a crowd needs rides all at once. The map shows you where those moments are about to happen so you can already be there, instead of driving towards a crowd that's gone by the time you arrive.",
   },
   {
     id: 2,
-    question: "Why can't I see any surge circles on the map?",
+    question: "Why can't I see any busy circles on the map?",
     answer:
-      "A circle only appears during an event's surge window, which grows with how busy it's expected to be: from 10 minutes before a quiet event ends until 30 minutes after, up to 30 minutes before and two hours after for a very busy one. If nothing is showing, nothing is in that window right now. Drag the events sheet up from the bottom to see what's coming later today, with each event's surge times.",
+      "A circle only appears during an event's busy window, which grows with how busy it's expected to be: from 10 minutes before a quiet event ends until 30 minutes after, up to 30 minutes before and two hours after for a very busy one. If nothing is showing, nothing is in that window right now. Drag the events sheet up from the bottom to see what's coming later today, with each event's busy window.",
   },
   {
     id: 3,
     question: "What do the circle's colour and size mean?",
     answer:
-      "Colour is expected demand — yellow is low, orange medium, deep orange high, red very high. Size is the actual ground the surge covers, measured from the venue: an airport's circle is genuinely wide, a small bar's is tight. The circle also shrinks as the surge passes, so what you see is how much of it is left.",
+      "Colour is expected demand — yellow is low, orange medium, deep orange high, red very high. Size is the actual ground the crowd covers, measured from the venue: an airport's circle is genuinely wide, a small bar's is tight. The circle also shrinks as the busy window passes, so what you see is how much of it is left.",
   },
   {
     id: 4,
     question: 'What does "I\'m going" do?',
     answer:
-      "It adds you to the count on that event, and every other driver sees it. That's deliberate. If twelve drivers have already said they're heading to one venue, you're joining a queue, not a surge — and you'll usually earn more at the quieter event three kilometres away. About 30 minutes before the surge starts, we send you a reminder in place of the hour-before alert, even if your alert settings would skip that event. Quiet hours still apply. Tap it again to remove yourself.",
+      "It adds you to the count on that event, and every other driver sees it. That's deliberate. If twelve drivers have already said they're heading to one venue, you're joining a queue — and you'll usually do better at the quieter event three kilometres away. About 30 minutes before the busy window starts, we send you a reminder in place of the hour-before alert, even if your alert settings would skip that event. Quiet hours still apply. Tap it again to remove yourself.",
   },
   {
     id: 5,
-    question: "When do surge alerts arrive?",
+    question: "When do event alerts arrive?",
     answer:
-      "There are two, and you can switch either off under Settings → Alert preferences. The first comes an hour before an event ends, wherever you are in the city, so you have time to move. The second comes as the surge starts, 15 to 30 minutes before the end (earlier for busier events), and only if you're already close by. That one needs Location switched on. Phanda Plus adds a third, 90 minutes before the end.",
+      "There are two, and you can switch either off under Settings → Alert preferences. The first comes an hour before an event ends, wherever you are in the city, so you have time to move. The second comes as it gets busy, 15 to 30 minutes before the end (earlier for busier events), and only if you're already close by. That one needs Location switched on. Phanda Plus adds a third, 90 minutes before the end.",
   },
   {
     id: 6,
@@ -56,13 +56,13 @@ export const faqs: Faq[] = [
     id: 7,
     question: "Why does the app ask how busy it was?",
     answer:
-      'Because our estimate for a venue is only a guess until a driver who was there tells us otherwise. The questions appear about two hours after an event you said you were going to ends, never during the surge. They show in the events sheet and on the event\'s details, and you can always tap "Not now". Answers feed back into how busy we expect that venue to be next time, so the map gets more accurate the more drivers answer.',
+      'Because our estimate for a venue is only a guess until a driver who was there tells us otherwise. The questions appear about two hours after an event you said you were going to ends, never during the busy window. They show in the events sheet and on the event\'s details, and you can always tap "Not now". Answers feed back into how busy we expect that venue to be next time, so the map gets more accurate the more drivers answer.',
   },
   {
     id: 8,
     question: "How do I add an event we've missed?",
     answer:
-      'Tap "Add event" on the map, or add screenshots of event listings there. Fill in both times: the end time matters most, because a surge happens when an event lets out, not when it starts. Once three other drivers confirm it\'s real, or we check it ourselves, it goes live for everyone and you earn contributor points.',
+      'Tap "Add event" on the map, or add screenshots of event listings there. Fill in both times: the end time matters most, because the busy window is when an event lets out, not when it starts. Once three other drivers confirm it\'s real, or we check it ourselves, it goes live for everyone and you earn contributor points.',
   },
   {
     id: 9,
@@ -86,7 +86,7 @@ export const faqs: Faq[] = [
     id: 12,
     question: "Why does the app need my location?",
     answer:
-      "For two things: centring the map on you, and sending the alert as a surge starts only when you're close by, rather than to the whole city. We store an approximate position only, we never sell it, and switching Location off in Settings deletes what we've stored straight away. If you pin an event when submitting it, that pin is saved with the event so other drivers can find it.",
+      "For two things: centring the map on you, and sending the alert as an event gets busy only when you're close by, rather than to the whole city. We store an approximate position only, we never sell it, and switching Location off in Settings deletes what we've stored straight away. If you pin an event when submitting it, that pin is saved with the event so other drivers can find it.",
   },
   {
     id: 13,
@@ -140,13 +140,13 @@ export const faqs: Faq[] = [
     id: 21,
     question: "What's free, and what does Phanda Plus add?",
     answer:
-      "Free for everyone: the live map with surge circles, the events list with each event's details, the hour-before and surge-start alerts, live reports, the SOS button and danger reports, and your shift log with this week's totals and best hours. Plus adds the shift planner, a worth-it verdict on each event, earnings insights, a 90-minute alert, quiet hours and a distance limit for alerts, offline use and no ads. New drivers get their first week of Plus free, and each driver you invite adds a day.",
+      "Free for everyone: the live map with busy circles, the events list with each event's details, the hour-before and as-it-gets-busy alerts, live reports, the SOS button and danger reports, and your shift log with this week's totals and best hours. Plus adds the shift planner, a worth-it verdict on each event, earnings insights, a 90-minute alert, quiet hours and a distance limit for alerts, offline use and no ads. New drivers get their first week of Plus free, and each driver you invite adds a day.",
   },
   {
     id: 22,
     question: "How do I see more about an event?",
     answer:
-      "Tap an event's name, or Details, in the events sheet. In the shift planner, press and hold a surge. Tapping a surge alert opens them too. You'll see what the event is, when it starts and finishes, the surge window, the venue and address, how busy drivers found the venue before, and how many drivers are going. With Phanda Plus you also get a verdict, Worth it, Maybe or Probably skip, with the reasons behind it and what your own shifts earned during surges there. Without Plus or ad-free time, an ad may show before the details open, but never when you come from an alert.",
+      "Tap an event's name, or Details, in the events sheet. In the shift planner, press and hold a busy window. Tapping an event alert opens them too. You'll see what the event is, when it starts and finishes, the busy window, the venue and address, how busy drivers found the venue before, and how many drivers are going. With Phanda Plus you also get a verdict, Worth it, Maybe or Probably skip, with the reasons behind it and what your own shifts earned during busy windows there. Without Plus or ad-free time, an ad may show before the details open, but never when you come from an alert.",
   },
   {
     id: 23,
