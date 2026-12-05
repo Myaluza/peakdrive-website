@@ -263,8 +263,10 @@ export default function Home() {
             <p>
               List it on Phanda and drivers will be waiting when your crowd heads home. Choose
               &ldquo;I organise events&rdquo; when you sign up in the app, fill in your organiser
-              profile, and we&rsquo;ll verify you once. Each event you add is then checked online
-              and goes live on drivers&rsquo; maps as soon as it&rsquo;s confirmed. If we
+              profile, and we&rsquo;ll verify you once. Type an event in, or pick screenshots of
+              your posters: we read the details, and you check and fix them before you submit. Add a
+              link to your event page or tickets if you like. Each event you submit is checked
+              online and goes live on drivers&rsquo; maps as soon as it&rsquo;s confirmed. If we
               can&rsquo;t confirm it, we review it first. You&rsquo;ll see how many drivers plan to
               be there, and you can change times or cancel at any point. It&rsquo;s free.
             </p>

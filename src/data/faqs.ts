@@ -26,7 +26,7 @@ export const faqs: Faq[] = [
     id: 2,
     question: "Why can't I see any busy circles on the map?",
     answer:
-      "A circle only appears during an event's busy window, which grows with how busy it's expected to be: from 10 minutes before a quiet event ends until 30 minutes after, up to 30 minutes before and two hours after for a very busy one. If nothing is showing, nothing is in that window right now. Drag the events sheet up from the bottom to see what's coming later today, with each event's busy window.",
+      "A circle only appears during an event's busy window, which grows with how busy it's expected to be: from 10 minutes before a quiet event ends until 20 minutes after, up to 30 minutes before and an hour after for a very busy one. No busy window lasts longer than 90 minutes. If nothing is showing, nothing is in that window right now. Drag the events sheet up from the bottom to see what's coming later today, with each event's busy window.",
   },
   {
     id: 3,
@@ -60,21 +60,21 @@ export const faqs: Faq[] = [
   },
   {
     id: 8,
-    question: "How do I add an event we've missed?",
+    question: "Can I add an event that's missing?",
     answer:
-      'Tap "Add event" on the map, or add screenshots of event listings there. Fill in both times: the end time matters most, because the busy window is when an event lets out, not when it starts. Once three other drivers confirm it\'s real, or we check it ourselves, it goes live for everyone and you earn contributor points.',
+      "Event organisers and the Phanda team add events. If you know of one that's missing, use Email Support at the bottom of this screen with its name, venue, date and both times, and we'll check it and add it. If you organise events yourself, you can list them: see \"I organise events. Can I list them?\"",
   },
   {
     id: 9,
     question: "How do I report an event that's wrong or isn't real?",
     answer:
-      "Open the menu → Verify Events and tap \"Not real\" on it. That flags it for review rather than deleting it, so one tap can't remove a real event. For an event that's real but has the wrong time or place, use Email Support at the bottom of this screen.",
+      "Use Email Support at the bottom of this screen, with the event's name and what's wrong. We check it and fix it or take it off the map.",
   },
   {
     id: 10,
-    question: "What are contributor points for?",
+    question: "How do I know if an event is worth it?",
     answer:
-      "They track what you've added to the map — events you submitted that turned out to be real, and other drivers' events you helped verify. You can see where you stand under Profile → Contributor points.",
+      "Open the event's details. Phanda weighs the crowd, what drivers found there before, how many are going, the weather and the drive, and says Worth it, Maybe or Probably skip, with the reasons. With Phanda Plus you see it for every event. Without Plus, tap \"Watch a short ad to see it\", and that event's verdict stays open until its busy window is over. It's a guide, not a promise.",
   },
   {
     id: 11,
@@ -128,25 +128,25 @@ export const faqs: Faq[] = [
     id: 19,
     question: "I organise events. Can I list them?",
     answer:
-      "Yes. Choose 'I organise events' when you sign up, or switch in Settings. Fill in your organiser profile and we'll verify you once. After that, each event you add is checked online and goes live on drivers' maps as soon as it's confirmed. If we can't confirm it, we review it first. You can change times or cancel. Drivers only see your organisation name.",
+      "Yes. Choose 'I organise events' when you sign up, or switch in Settings. Fill in your organiser profile and we'll verify you once. Type an event in, or pick screenshots of your posters or listings: we read the details for you, and you check them and fix anything wrong before you submit. You can add a link to the event's page or tickets, which drivers can open from the event's details. Each event you submit is checked online and goes live on drivers' maps as soon as it's confirmed. If we can't confirm it, we review it first. You can change times or cancel. Drivers only see your organisation name.",
   },
   {
     id: 20,
     question: "Can I use Phanda offline?",
     answer:
-      "Yes, while you have Phanda Plus or ad-free time. The map, events and your settings open from the last time you were online, and changes like 'I'm going' send when you're back online. Adding events, live reports and buying Plus need a connection. When your Plus and ad-free time have both run out, Phanda needs a connection again.",
+      "Yes, while you have Phanda Plus or ad-free time. The map, events and your settings open from the last time you were online, and changes like 'I'm going' send when you're back online. Live reports, adding events and buying Plus need a connection. When your Plus and ad-free time have both run out, Phanda needs a connection again.",
   },
   {
     id: 21,
     question: "What's free, and what does Phanda Plus add?",
     answer:
-      "Free for everyone: the live map with busy circles, the events list with each event's details, the hour-before and as-it-gets-busy alerts, live reports, the SOS button and danger reports, and your shift log with this week's totals and best hours. Plus adds the shift planner, a worth-it verdict on each event, earnings insights, a 90-minute alert, quiet hours and a distance limit for alerts, offline use and no ads. New drivers get their first week of Plus free, and each driver you invite adds a day.",
+      "Free for everyone: the live map with busy circles, the events list with each event's details, the hour-before and as-it-gets-busy alerts, live reports, the SOS button and danger reports, and your shift log with this week's totals and best hours. Plus adds the shift planner, a worth-it verdict on every event (without Plus, a short ad shows it for one event), earnings insights, a 90-minute alert, quiet hours and a distance limit for alerts, offline use and no ads. New drivers get their first week of Plus free, and each driver you invite adds a day.",
   },
   {
     id: 22,
     question: "How do I see more about an event?",
     answer:
-      "Tap an event's name, or Details, in the events sheet. In the shift planner, press and hold a busy window. Tapping an event alert opens them too. You'll see what the event is, when it starts and finishes, the busy window, the venue and address, how busy drivers found the venue before, and how many drivers are going. With Phanda Plus you also get a verdict, Worth it, Maybe or Probably skip, with the reasons behind it and what your own shifts earned during busy windows there. Without Plus or ad-free time, an ad may show before the details open, but never when you come from an alert.",
+      "Tap an event's name, or Details, in the events sheet. In the shift planner, press and hold a busy window. Tapping an event alert opens them too. You'll see what the event is, when it starts and finishes, the busy window, the venue and address, how busy drivers found the venue before, how many drivers are going, and a link to the event's own page when its organiser added one. The verdict, Worth it, Maybe or Probably skip, with the reasons behind it, shows for every event with Phanda Plus, or for one event after a short ad. Plus also shows what your own shifts earned during busy windows there. Without Plus or ad-free time, a small ad shows at the bottom of the details.",
   },
   {
     id: 23,

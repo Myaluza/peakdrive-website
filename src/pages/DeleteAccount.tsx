@@ -55,7 +55,10 @@ export default function DeleteAccount() {
       <ul>
         <li>your account and login credentials;</li>
         <li>your profile (display name, home city, notification and location preferences);</li>
-        <li>your community event submissions and verification votes;</li>
+        <li>
+          any event submissions and verification votes you made before drivers stopped adding events
+          in December 2026;
+        </li>
         <li>
           your event organiser profile (organisation name, contact details, website and description)
           and the events you listed, if you used {site.appName} as an organiser;
@@ -72,9 +75,9 @@ export default function DeleteAccount() {
         </li>
       </ul>
       <p>
-        Where you verified another driver&apos;s submission, the submission itself remains — it is
-        part of the shared event map other drivers rely on — but the record that it was <em>you</em>{" "}
-        who verified it is removed along with your account.
+        Where you verified another driver&apos;s submission before then, the submission itself
+        remains — it is part of the shared event map other drivers rely on — but the record that it
+        was <em>you</em> who verified it is removed along with your account.
       </p>
 
       <h2 id="what-we-keep">What we may keep</h2>
