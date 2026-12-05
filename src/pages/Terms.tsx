@@ -48,8 +48,8 @@ export default function Terms() {
       <h2 id="service">3. The service</h2>
       <p>
         {site.appName} tracks local events and displays &ldquo;busy circles&rdquo; on a map to help
-        you anticipate demand. It also lets drivers submit and verify events and view a leaderboard.
-        Features and supported cities may change over time.
+        you anticipate demand. Drivers can share live reports and rate events; event organisers and{" "}
+        {site.appName} add the events. Features and supported cities may change over time.
       </p>
       <p>
         <strong>Independent app.</strong> {site.appName} isn&rsquo;t affiliated with, endorsed by or
@@ -71,21 +71,25 @@ export default function Terms() {
 
       <h2 id="community">5. Community content</h2>
       <p>
-        You may submit events and verify others' submissions. You are responsible for the content
-        you submit and confirm that it is accurate and lawful. You grant {site.appName} a
-        non-exclusive, royalty-free licence to use, display and distribute your submissions within
-        the Service. We may moderate, edit or remove submissions — including through automated
-        screening — and may suspend accounts that submit false or abusive content.
+        You may share live reports, ride reports, event ratings and, as an event organiser, event
+        listings. You are responsible for the content you submit and confirm that it is accurate and
+        lawful. You grant {site.appName} a non-exclusive, royalty-free licence to use, display and
+        distribute your submissions within the Service. We may moderate, edit or remove submissions
+        — including through automated checks — and may suspend accounts that submit false or abusive
+        content.
       </p>
 
       <p>
         <strong>Event organisers.</strong> If you use {site.appName} as an event organiser, you
         confirm that you organise, or are authorised to list, every event you add, and you agree to
-        keep its date, times and expected crowd accurate and to cancel it in the app if it
-        won&rsquo;t go ahead. Drivers rely on these listings to plan their work. We verify
-        organisers before their events go live without review, show your organisation name on your
-        events once you&rsquo;re verified, and may withdraw verification, remove listings or suspend
-        your account for false, misleading or duplicate listings.
+        keep its date, times, expected crowd and any link you add accurate, and to cancel it in the
+        app if it won&rsquo;t go ahead. Details read from a screenshot are a draft: check and
+        correct them before you submit. Drivers rely on these listings to plan their work. We check
+        each event online, and review the ones we can&rsquo;t confirm, before they go live. We
+        verify organisers once, show your organisation name on your events once you&rsquo;re
+        verified, and may withdraw verification, remove listings or links, or suspend your account
+        for false, misleading or duplicate listings. A link you add must go to a page about the
+        event; we may remove any other link.
       </p>
 
       <p>
@@ -99,10 +103,11 @@ export default function Terms() {
       <h2 id="membership">6. Phanda Plus</h2>
       <p>
         {site.appName} is free to use and supported by ads. The free tier keeps the live map, the
-        events list, event alerts, live reports, community submissions and verification, and the
-        shift log. Phanda Plus adds the features listed on the <Link to="/plus">Phanda Plus</Link>{" "}
-        page, such as the shift planner and earnings insights. Plus can also be given free (below).
-        These terms apply to buying it:
+        events list with each event&rsquo;s details, event alerts, live reports, and the shift log.
+        A driver without Plus can watch a short ad to see one event&rsquo;s worth-it verdict. Phanda
+        Plus adds the features listed on the <Link to="/plus">Phanda Plus</Link> page, such as the
+        shift planner and earnings insights. Plus can also be given free (below). These terms apply
+        to buying it:
       </p>
       <ul>
         <li>
@@ -156,9 +161,9 @@ export default function Terms() {
           reinstall, and ends if you delete your account.
         </li>
         <li>
-          <strong>Ad-free time without paying.</strong> You can also earn ad-free time by
-          contributing to the map or by choosing to watch a rewarded ad. Ad-free time includes
-          offline use.
+          <strong>Ad-free time without paying.</strong> You can also earn ad-free time with live
+          reports, ride reports and event ratings, or by choosing to watch a rewarded ad. Ad-free
+          time includes offline use.
         </li>
       </ul>
       <p>

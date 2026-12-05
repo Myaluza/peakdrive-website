@@ -14,7 +14,7 @@ export default function Plus() {
     <LegalPage
       title="Phanda Plus"
       seoTitle={`Phanda Plus · ${site.appName}`}
-      description={`${site.appName} Plus: the shift planner, a worth-it verdict on each event, earnings insights, a 90-minute event alert, offline use and no ads. Your first week is free.`}
+      description={`${site.appName} Plus: the shift planner, a worth-it verdict on every event, earnings insights, a 90-minute event alert, offline use and no ads. Your first week is free.`}
       path="/plus"
       showUpdated={false}
     >
@@ -45,9 +45,10 @@ export default function Plus() {
           when to start instead of chasing whatever comes next.
         </li>
         <li>
-          <strong>Is it worth it?</strong> On each event&rsquo;s details, a verdict (Worth it, Maybe
-          or Probably skip) that weighs the crowd, what drivers found there before, how many are
-          going, the weather and the drive, with your own earnings there once you have them.
+          <strong>Is it worth it?</strong> On every event&rsquo;s details, a verdict (Worth it,
+          Maybe or Probably skip) that weighs the crowd, what drivers found there before, how many
+          are going, the weather and the drive, with your own earnings there once you have them.
+          Without Plus, you can watch a short ad to see the verdict for one event.
         </li>
         <li>
           <strong>Earnings insights.</strong> Which parts of your week pay, the hours that
@@ -124,7 +125,9 @@ export default function Plus() {
       <h2 id="earn">Earn ad-free time for free</h2>
       <p>You don&rsquo;t have to pay to drive without ads. You can also earn ad-free time by:</p>
       <ul>
-        <li>contributing to the map: adding events and verifying other drivers&rsquo; ones; or</li>
+        <li>
+          sending live reports (your first three each day), reporting a ride or rating an event; or
+        </li>
         <li>choosing to watch a rewarded ad.</li>
       </ul>
       <p>

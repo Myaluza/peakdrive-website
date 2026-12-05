@@ -84,27 +84,15 @@ export default function Privacy() {
               </td>
             </tr>
             <tr>
-              <td>Community submissions</td>
+              <td>Event ratings &amp; past submissions</td>
               <td>
-                Events you submit, the verification votes you cast, and your ratings of how busy an
-                event actually turned out to be. Where you place a pin when submitting an event,
-                that location is saved with the submission.
+                Your ratings of how busy an event actually turned out to be. If you added events or
+                verified other drivers&rsquo; events before drivers stopped adding events in
+                December 2026, those submissions and votes, with the pin you placed.
               </td>
               <td>
-                To build and verify the shared event map, and to correct our demand predictions
-                against what drivers actually found.
-              </td>
-            </tr>
-            <tr>
-              <td>Contributors leaderboard</td>
-              <td>
-                Your display name and the points you earn by contributing — submitting and verifying
-                events, and rating how busy an event turned out.
-              </td>
-              <td>
-                To credit the drivers who keep the map accurate. Other signed-in users see your
-                display name and points on the Contributors leaderboard; your account identifier and
-                email address are never shown.
+                To correct our demand predictions against what drivers actually found, and to keep
+                the events already on the shared map.
               </td>
             </tr>
             <tr>
@@ -113,13 +101,15 @@ export default function Privacy() {
                 If you use Phanda as an event organiser: your organisation name, a contact person,
                 phone number and email address, an optional website and description, and whether we
                 have verified you. For each event you list: its name, venue, address, date, start
-                and end times, expected attendance, type and map pin.
+                and end times, expected attendance, type, map pin and, if you add one, a link to the
+                event&rsquo;s page or tickets. Screenshots you pick to fill in an event are read
+                once and never stored (see below).
               </td>
               <td>
                 To confirm you are a genuine organiser and to publish your events on drivers&rsquo;
-                maps. Drivers see your events and, once you are verified, your organisation name.
-                Your contact details are seen only by Phanda staff, for verification, and are never
-                shown to drivers or shared for marketing.
+                maps. Drivers see your events, any event link you add and, once you are verified,
+                your organisation name. Your contact details are seen only by Phanda staff, for
+                verification, and are never shown to drivers or shared for marketing.
               </td>
             </tr>
             <tr>
@@ -270,7 +260,7 @@ export default function Privacy() {
           Send the notifications you've enabled, timed — where you've enabled Location — to how long
           it would take you to reach the event.
         </li>
-        <li>Run community event submission and verification.</li>
+        <li>Check and publish the events organisers submit.</li>
         <li>Improve our demand estimates using drivers' ratings of past events.</li>
         <li>Show ads on the free tier.</li>
         <li>
@@ -322,9 +312,6 @@ export default function Privacy() {
           Play billing (payments for Plus, see section 10).
         </li>
         <li>
-          <strong>Anthropic</strong> — automated screening of events you submit.
-        </li>
-        <li>
           <strong>Sentry</strong> — crash and error reporting.
         </li>
         <li>
@@ -348,34 +335,34 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Google Gemini</strong> — enriching events found in public event listings (for
-          example estimating a finish time). It is sent only public event details, never user data.
+          example estimating a finish time), checking organisers&rsquo; events online, and reading
+          the screenshots an organiser picks to fill in an event. It is never sent your name, email
+          address or account identifier.
         </li>
       </ul>
       <p>
-        <strong>Other drivers</strong> see a limited amount too: the events you submit, your display
-        name and points on the Contributors leaderboard (visible to signed-in users only), and the
-        danger reports you make, without your name. Your account identifier and email address are
-        not shared with them.
+        <strong>Other drivers</strong> see a limited amount too: the events you list as an
+        organiser, and the live and danger reports you make, without your name. Your account
+        identifier and email address are not shared with them.
       </p>
       <p>
         We may also disclose information where required by law, or to protect the rights, safety and
         property of Phanda and our users.
       </p>
       <p>
-        Two separate automated systems are involved, and they see different things. The public event
-        feed is built from events listed publicly on ticketing sites, event listings and sports
-        fixture lists, with <strong>Google Gemini</strong> filling in details such as a finish time;
-        none of that touches your personal account information. When{" "}
-        <strong>you submit an event yourself</strong>, the details you type — event name, venue,
-        address, date and expected finish time — are sent to <strong>Anthropic</strong> to check for
-        duplicates and spam before your submission reaches the review queue. That check also sees
-        the names and venues of other pending submissions, so it can recognise a duplicate. It is
-        not sent your name, your email address or your account identifier.
+        The public event feed is built from events listed publicly on ticketing sites, event
+        listings and sports fixture lists, with <strong>Google Gemini</strong> filling in details
+        such as a finish time; none of that touches your personal account information. When{" "}
+        <strong>an organiser adds an event from screenshots</strong>, each image is sent to Google
+        Gemini once to read the event details, then discarded: we never store it. What it reads is
+        only a draft, which the organiser checks and corrects before submitting. A submitted event
+        is then checked online with Google Gemini, using only the event&rsquo;s details, never the
+        organiser&rsquo;s name, email address or account identifier.
       </p>
       <p>
-        Some submissions are screened automatically and can be turned away without a person looking
-        at them — for example a likely duplicate of an event already on the map, or an event without
-        a reliable end time. If you think one of yours was wrongly turned away, email{" "}
+        An organiser&rsquo;s event that is a likely duplicate of one already on the map can be
+        turned away automatically, and one we can&rsquo;t confirm online waits for a person to
+        review it. If you think one of yours was wrongly turned away, email{" "}
         <a href={emailLink}>{site.supportEmail}</a> and ask for a human review.
       </p>
       <p>
@@ -408,8 +395,8 @@ export default function Privacy() {
       <ul>
         <li>
           The <strong>name of an action</strong> — one of a short fixed list such as opening the
-          app, signing in, selecting a city, submitting or confirming an event, tapping
-          &ldquo;I&rsquo;m going&rdquo;, or answering one of the after-event questions.
+          app, signing in, selecting a city, submitting an event, tapping &ldquo;I&rsquo;m
+          going&rdquo;, or answering one of the after-event questions.
         </li>
         <li>
           A little context about that action: the city you selected, whether a submission was
@@ -441,14 +428,11 @@ export default function Privacy() {
         busy circles while you're using the app — that use is live and nothing is retained.
       </p>
       <p>
-        Second, when you <strong>submit an event</strong>, the screen opens with a map pin already
-        placed at your current position so you don't have to hunt for the venue. You can drag that
-        pin anywhere before submitting, and{" "}
-        <strong>wherever you leave it is saved with the submission</strong> — that is the point of
-        it, since the pin is what puts the event on other drivers' maps. If you submit without
-        moving the pin, the location saved is where you were at the time. It is stored with the
-        event, not as a record of your movements, and it stays with the event for as long as the
-        submission does.
+        Second, when an organiser <strong>submits an event</strong>,{" "}
+        <strong>the pin they place on the venue is saved with the event</strong> — that is the point
+        of it, since the pin is what puts the event on drivers' maps. It is the venue&rsquo;s
+        location, not a record of anyone&rsquo;s movements, and it stays with the event for as long
+        as the event does. Events drivers added before December 2026 keep the pin placed then.
       </p>
       <p>
         Third, if you have both Location and Notifications switched on, we store your{" "}
