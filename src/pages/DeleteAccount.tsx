@@ -61,11 +61,14 @@ export default function DeleteAccount() {
         </li>
         <li>
           your event organiser profile (organisation name, contact details, website and description)
-          and the events you listed, if you used {site.appName} as an organiser;
+          and your event submissions, if you used {site.appName} as an organiser;
         </li>
-        <li>your ride reports, live reports and event ratings;</li>
+        <li>your ride reports, live reports, danger reports and event ratings;</li>
+        <li>your trusted contact and your shift check-ins;</li>
         <li>your invite code and the record of who invited you;</li>
-        <li>your Phanda credit ledger and any ad-free time you were granted;</li>
+        <li>
+          any ad-free time and free Plus days you were given, and your Plus subscription status;
+        </li>
         <li>
           your &quot;I&apos;m going&quot; declarations, and the record of which alerts we sent you;
           and
@@ -77,10 +80,17 @@ export default function DeleteAccount() {
       <p>
         Where you verified another driver&apos;s submission before then, the submission itself
         remains — it is part of the shared event map other drivers rely on — but the record that it
-        was <em>you</em> who verified it is removed along with your account.
+        was <em>you</em> who verified it is removed along with your account. In the same way, an
+        event you listed as an organiser that is already on the map stays there until it is over,
+        but is no longer linked to you.
       </p>
 
       <h2 id="what-we-keep">What we may keep</h2>
+      <p>
+        If you bought Plus, the record of each purchase (the plan, the amount, the date and
+        Google&apos;s order reference) is kept for five years, because tax law requires it. It is no
+        longer linked to your name, email or account.
+      </p>
       <p>
         We may retain a limited amount of information where the law requires it, or where we need it
         to resolve disputes, prevent fraud or abuse, or enforce our{" "}

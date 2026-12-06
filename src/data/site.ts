@@ -9,10 +9,10 @@ export interface City {
 
 export const site = {
   appName: "Phanda",
-  tagline: "Stop guessing. Start earning.",
+  tagline: "Know where the events are.",
   // Blurb reused from the app's About screen (app/(main)/about.tsx).
   description:
-    "Phanda helps e-hailing drivers in Durban and the surrounding areas find high-demand spots by tracking local events in real time. Position yourself smarter, earn more, waste less time.",
+    "Phanda helps e-hailing drivers in Durban and the surrounding areas see when concerts, matches and other events finish, and where rides are likely next.",
 
   domain: "phandadrive.co.za",
   url: "https://phandadrive.co.za",
@@ -46,14 +46,14 @@ export const site = {
   apkSizeMb: 38,
   // The live release, shown on /install and in the structured data. Update all
   // of these with each release.
-  appVersion: "1.1.0",
-  appBuild: 9,
-  apkReleased: "6 November 2026",
+  appVersion: "1.2.0",
+  appBuild: 24,
+  apkReleased: "6 December 2026",
   apkFileName: "Phanda.apk",
-  apkSha256: "773174c22ed59c5d8c63e287a06ff905a78131eedf852cfd80c64414334f2978",
+  apkSha256: "961b0ddcf496206cf687f53ac4bcd9276892ad51764380fa5a06045a31554310",
 
   // Keep in sync with the date the legal copy was last edited.
-  lastUpdated: "5 December 2026",
+  lastUpdated: "6 December 2026",
 
   // The single statement of coverage on this site — the home page reads these
   // flags rather than restating coverage in prose.

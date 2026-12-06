@@ -233,7 +233,9 @@ export default function Privacy() {
             <tr>
               <td>Diagnostics</td>
               <td>
-                Crash reports, error logs and basic device info (model, OS version), via Sentry.
+                Crash reports, error logs and basic device info (model, OS version), via Sentry,
+                tagged with your account&rsquo;s random ID (never your name or email) so we can tell
+                whether one driver or many are affected.
               </td>
               <td>To keep the app stable and fix problems.</td>
             </tr>
@@ -520,8 +522,9 @@ export default function Privacy() {
         </li>
       </ul>
       <p>
-        These records are linked to your account and kept while your account exists, except where
-        the law requires us to keep transaction records for longer.
+        These records are linked to your account and kept while your account exists. When you delete
+        your account, the gift and subscription records are deleted. Purchase records are kept for
+        five years after the purchase, because tax law requires it, but are no longer linked to you.
       </p>
 
       <h2 id="retention">11. Data retention</h2>
@@ -573,6 +576,10 @@ export default function Privacy() {
           <strong>Organiser profile and listed events</strong> — kept while your account exists. A
           cancelled event comes off drivers&rsquo; maps immediately; past events leave the map about
           a week after they happen.
+        </li>
+        <li>
+          <strong>Plus purchase records</strong> — kept for five years after the purchase, as tax
+          law requires, then deleted. If you delete your account sooner, they are unlinked from it.
         </li>
         <li>
           <strong>Diagnostic and crash logs</strong> — retained by Sentry under its own retention
