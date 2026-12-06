@@ -41,6 +41,12 @@ jobs:
           VITE_GA4_MEASUREMENT_ID: ${{ vars.VITE_GA4_MEASUREMENT_ID }}
         run: npm run build
 
+      # The same page checks CI runs: every page renders, with its title and
+      # support email, no company names or download links, and the full FAQ.
+      # Without this a push to main could ship copy CI would have refused.
+      - name: Check the built pages
+        run: npm run check:pages
+
       # Uses cPanel's upload API over HTTPS, because the plan has no SSH and FTP
       # logins are refused. Files are only added or replaced, never deleted.
       # Pages go last, so a page never goes up before the files it loads.

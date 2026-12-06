@@ -43,9 +43,11 @@ npm run build         # static site -> dist/
 npm run preview       # preview the built site
 ```
 
-CI (`.github/workflows/ci.yml`) runs `format:check`, `lint`, `typecheck` and
-`build` on every push and PR to `main`, and the deploy job waits on it — a red
-build does not ship. Running those four locally is the same gate.
+CI (`.github/workflows/ci.yml`) runs `format:check`, `lint`, `typecheck`,
+`build` and `check:pages` on every push and PR to `main`. The deploy workflow
+(`.github/workflows/deploy.yml`) runs the same five steps itself before it
+uploads anything, so a commit that fails any of them does not ship. Running
+those five locally is the same gate.
 
 ## Project layout
 

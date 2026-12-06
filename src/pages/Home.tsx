@@ -71,8 +71,8 @@ const steps = [
     body: "Busy circles appear 10 to 30 minutes before an event lets out, earlier for busier ones. The colour shows how busy we expect it to be, and the size shows the area it covers.",
   },
   {
-    title: "Position, and earn",
-    body: "Move to the zone before the crowd does. Stop circling for pings and start your next trip the moment demand hits.",
+    title: "Be there when it lets out",
+    body: "Move to the zone before the crowd does, instead of circling and hoping for a ping.",
   },
 ];
 
@@ -86,7 +86,7 @@ const features = [
   {
     icon: <CalendarIcon />,
     title: "Plan your shift around what's on",
-    body: "See when concerts, matches and festivals should finish and how busy each could get. With Plus, the shift planner puts every busy window until 06:00 on one timeline. Some finish times are estimates.",
+    body: "See when concerts, matches and festivals should finish and how busy each could get. With Plus, the shift planner puts every busy window until 06:00 on one timeline. Only events with real finish times are shown.",
   },
   {
     icon: <BellIcon />,
