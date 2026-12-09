@@ -226,8 +226,9 @@ export default function Privacy() {
                 location.
               </td>
               <td>
-                To see which parts of the app are actually used and where drivers get stuck. You can
-                switch this off in the app&rsquo;s Settings.
+                To see which parts of the app are actually used and where drivers get stuck. Only if
+                you say yes when the app asks; you can change your answer in the app&rsquo;s
+                Settings.
               </td>
             </tr>
             <tr>
@@ -266,8 +267,8 @@ export default function Privacy() {
         <li>Improve our demand estimates using drivers' ratings of past events.</li>
         <li>Show ads on the free tier.</li>
         <li>
-          Measure which features are used, so we fix what&rsquo;s broken rather than guessing —
-          unless you switch Analytics off.
+          Measure which features are used, so we fix what&rsquo;s broken rather than guessing — only
+          if you agree to it.
         </li>
         <li>Diagnose crashes and improve the app.</li>
         <li>Prevent fraud and abuse, and comply with our legal obligations.</li>
@@ -277,9 +278,9 @@ export default function Privacy() {
       <p>Depending on the activity, we rely on:</p>
       <ul>
         <li>
-          <strong>Your consent</strong> — for example, location access and push notifications. You
-          can withdraw consent at any time. We do not rely on consent for advertising, because we do
-          not personalise ads (see section 6).
+          <strong>Your consent</strong> — for example, location access, push notifications and the
+          usage analytics described in section 7. You can withdraw consent at any time. We do not
+          rely on consent for advertising, because we do not personalise ads (see section 6).
         </li>
         <li>
           <strong>Performance of our agreement</strong> with you (our Terms of Service) to provide
@@ -287,9 +288,7 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Our legitimate interests</strong> — keeping the service secure, preventing abuse
-          and improving the app. This covers the usage analytics described in section 7, which is
-          why you can switch it off without losing any functionality: an interest you can decline is
-          the only kind we think is legitimate.
+          and fixing crashes.
         </li>
         <li>
           <strong>Legal obligations</strong> where the law requires us to process or retain data.
@@ -415,9 +414,11 @@ export default function Privacy() {
         identifier that points back to you as a person.
       </p>
       <p>
-        You can switch <strong>Analytics</strong> off at any time under <strong>Settings</strong> in
-        the app. It stops immediately — not at the next restart — and every feature keeps working
-        exactly as before. Nothing is sent from that device again unless you switch it back on.
+        <strong>Nothing is sent until you agree.</strong> The app asks once, on the map, whether you
+        want to help this way; until you answer, and if you say no, nothing goes to Google
+        Analytics. You can change your answer at any time under <strong>Analytics</strong> in the
+        app&rsquo;s <strong>Settings</strong>. It takes effect immediately — not at the next restart
+        — and every feature works the same either way.
       </p>
       <p>
         Google processes this on our behalf under its own terms, and the data may be handled outside
