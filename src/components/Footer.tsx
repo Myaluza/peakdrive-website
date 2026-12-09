@@ -27,9 +27,6 @@ export default function Footer() {
                       Download
                     </a>
                   </li>
-                  <li>
-                    <Link to={site.installPath}>How to install</Link>
-                  </li>
                 </>
               )}
               <li>

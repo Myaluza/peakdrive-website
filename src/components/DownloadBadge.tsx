@@ -21,10 +21,8 @@ interface Props {
  * own copy, and the footer linked with no tracking at all, so footer downloads
  * were uncounted.
  *
- * The link is `site.downloadPath`, which redirects to the newest APK.
- * Same tab, no `target`: it starts a file download rather than opening a page.
- * `useDownloadClick` adds the install steps, and sends visitors who aren't on
- * Android to them instead.
+ * The link is `site.downloadPath`, which redirects to the Play listing (the
+ * Play Store app on an Android phone).
  *
  * `light` renders a white button for use on coloured/dark bands; `primary` is
  * the default indigo button.
@@ -33,7 +31,7 @@ export default function DownloadBadge({
   variant = "primary",
   className,
   location,
-  label = "Download for Android",
+  label = "Get it on Google Play",
   showIcon = true,
 }: Props) {
   const variantClass = variant === "light" ? "btn-light" : "btn-primary";

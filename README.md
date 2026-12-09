@@ -75,34 +75,15 @@ silently untracked.
 
 ## Releasing the app
 
+The app is released on **Google Play only** (no APK since 9 December 2026);
+the app repo's `docs/RELEASING.md` has the build and upload steps. A new
+version needs no change here.
+
 **Downloads are closed for now.** `downloadsOpen` is false in `src/data/site.ts`,
-so the site says "Coming soon" and `/download` and `/install` go to the home page.
-The steps to open them are next to that setting and in `public/.htaccess`. The
-GitHub releases stay up, because the app's update screen downloads from them.
-
-Phanda isn't on Google Play yet; drivers download the APK. `/download` is a
-302 in `public/.htaccess` to
-`https://github.com/Myaluza/peakdrive-website/releases/latest/download/Phanda.apk`,
-so a new version needs no change to the link:
-
-1. Build `production-apk` in the app repo (`eas build -p android --profile production-apk`).
-2. Create a release on this repo with the same APK attached twice, as exactly
-   `Phanda.apk` and `PeakDrive.apk`, marked latest. Tag it `app-<version>-<build>`,
-   e.g. `app-1.0.0-3`. Drivers download `Phanda.apk`. Builds up to 9 were released
-   as `PeakDrive.apk`, and older `apk_url` values point at that name.
-3. Update `appVersion`, `appBuild`, `apkReleased`, `apkSha256` and `apkSizeMb` in
-   `site.ts`, because `/install` shows them.
-4. If older builds must not keep running, raise the minimum in Supabase. From
-   1.1.0, builds below it show only an update screen, which downloads this APK
-   and opens Android's installer. Use the versioned URL, not `latest`:
-   ```sql
-   update public.app_release set min_version_code = 5, version_name = '1.1.0 (5)',
-     apk_url = 'https://github.com/Myaluza/peakdrive-website/releases/download/app-1.1.0-5/PeakDrive.apk',
-     apk_size_bytes = <size in bytes>, updated_at = now()
-   where platform = 'android';
-   ```
-   Skip this for optional releases: drivers on older builds keep working and
-   get the new APK from `/download` whenever they like.
+so the site says "Coming soon" and `/download` goes to the home page. To open
+them, set it to true and switch the `/download` rule in `public/.htaccess` to
+the Play listing (the rule is there, commented out). The old GitHub releases
+stay up, because phones still on an old APK read them.
 
 ## Unconfirmed values
 

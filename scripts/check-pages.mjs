@@ -5,7 +5,8 @@
 //   - no rendering slips ("undefined", "NaN", "[object Object]") in the text;
 //   - the support address is on it, and no WhatsApp support (support is email only);
 //   - no e-hailing company is named (the site says "e-hailing drivers");
-//   - while downloads are closed, nothing links to an APK, /download or /install;
+//   - nothing links to an APK or /install (releases are Play-only), and while
+//     downloads are closed nothing links to /download or the Play listing;
 //   - the Support page shows every FAQ question, and its FAQPage structured
 //     data has one entry per FAQ.
 //
@@ -19,7 +20,6 @@ const downloadsOpen = /downloadsOpen:\s*true/.test(site);
 const email = site.match(/supportEmail:\s*"([^"]+)"/)?.[1];
 
 const pages = ["index", "privacy", "terms", "delete-account", "support", "plus", "404"];
-if (downloadsOpen) pages.push("install");
 
 /** FAQ questions from src/data/faqs.ts, read as data rather than run. */
 function faqQuestions(source) {
@@ -84,8 +84,10 @@ for (const page of pages) {
   }
   const company = text.match(/\b(Uber|Bolt|DiDi|inDrive|InDriver)\b/i);
   if (company) problems.push(`${file}: names "${company[0]}" (say e-hailing drivers instead)`);
+  const apk = html.match(/href="[^"]*(\.apk|\/install)[^"]*"/);
+  if (apk) problems.push(`${file}: links to ${apk[0]} (releases are Play-only)`);
   if (!downloadsOpen) {
-    const link = html.match(/href="[^"]*(\.apk|\/download|\/install)[^"]*"/);
+    const link = html.match(/href="[^"]*(\/download|play\.google\.com)[^"]*"/);
     if (link) problems.push(`${file}: links to ${link[0]} while downloads are closed`);
   }
 }

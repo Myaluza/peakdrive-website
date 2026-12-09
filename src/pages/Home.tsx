@@ -3,7 +3,6 @@ import Seo from "../components/Seo";
 import JsonLd from "../components/JsonLd";
 import DownloadBadge from "../components/DownloadBadge";
 import FaqAccordion from "../components/FaqAccordion";
-import InstallQr from "../components/InstallQr";
 import Phone from "../components/Phone";
 import {
   BellIcon,
@@ -27,11 +26,7 @@ const appJsonLd = {
   applicationCategory: "TravelApplication",
   operatingSystem: "Android",
   url: site.url,
-  ...(site.downloadsOpen && {
-    downloadUrl,
-    softwareVersion: site.appVersion,
-    fileSize: `${site.apkSizeMb} MB`,
-  }),
+  ...(site.downloadsOpen && { downloadUrl }),
   offers: { "@type": "Offer", price: "0", priceCurrency: "ZAR" },
   areaServed: site.cities
     .filter((c) => c.live)
@@ -137,17 +132,7 @@ export default function Home() {
               </a>
             </div>
             <p className="hero__note">Free to use · Works whichever platform you drive for</p>
-            {site.downloadsOpen && (
-              <>
-                {/* Not from Google Play, so Android asks first. Saying so here
-                    means the prompt isn't a surprise. */}
-                <p className="hero__note">
-                  Android APK, {site.apkSizeMb} MB, from this site.{" "}
-                  <Link to={site.installPath}>How to install it</Link>
-                </p>
-                <InstallQr />
-              </>
-            )}
+            {site.downloadsOpen && <p className="hero__note">On Google Play, for Android</p>}
           </div>
 
           <Phone
