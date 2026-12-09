@@ -414,11 +414,11 @@ export default function Privacy() {
         identifier that points back to you as a person.
       </p>
       <p>
-        <strong>Nothing is sent until you agree.</strong> The app asks once, on the map, whether you
-        want to help this way; until you answer, and if you say no, nothing goes to Google
-        Analytics. You can change your answer at any time under <strong>Analytics</strong> in the
-        app&rsquo;s <strong>Settings</strong>. It takes effect immediately — not at the next restart
-        — and every feature works the same either way.
+        <strong>Nothing is sent until you agree.</strong> The app asks once, when you sign in,
+        whether you want to help this way; until you answer, and if you say no, nothing goes to
+        Google Analytics. You can change your answer at any time under <strong>Analytics</strong> in
+        the app&rsquo;s <strong>Settings</strong>. It takes effect immediately — not at the next
+        restart — and every feature works the same either way.
       </p>
       <p>
         Google processes this on our behalf under its own terms, and the data may be handled outside
