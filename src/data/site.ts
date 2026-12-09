@@ -32,25 +32,15 @@ export const site = {
   supportEmail: "support@phandadrive.co.za",
 
   packageId: "com.myaluza.PeakDrive",
-  // False until the app opens to the public: buttons say "Coming soon" and the
-  // install page is left out. To open, set this to true and restore the
-  // `/download` and `/install` rules in public/.htaccess and the sitemap entry.
+  // False until the app opens to the public: buttons say "Coming soon". To
+  // open, set this to true and switch the `/download` rule in public/.htaccess
+  // to the Play listing.
   downloadsOpen: false,
-  // Not on Google Play yet: drivers download the APK directly. `/download` is
-  // a redirect in public/.htaccess to the newest GitHub Release asset on this
-  // repo, so a new version is a new release, not a site change.
+  // The app is released on Google Play only (no APK since 9 December 2026).
+  // Every button links to `/download`, a redirect in public/.htaccess to the
+  // Play listing, so a new version needs no change here.
   downloadPath: "/download",
-  installPath: "/install",
-  // Shown next to the buttons, so drivers know what they're getting. Update
-  // with each release.
-  apkSizeMb: 38,
-  // The live release, shown on /install and in the structured data. Update all
-  // of these with each release.
-  appVersion: "1.2.0",
-  appBuild: 24,
-  apkReleased: "6 December 2026",
-  apkFileName: "Phanda.apk",
-  apkSha256: "961b0ddcf496206cf687f53ac4bcd9276892ad51764380fa5a06045a31554310",
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.myaluza.PeakDrive",
 
   // Keep in sync with the date the legal copy was last edited.
   lastUpdated: "6 December 2026",
@@ -89,5 +79,5 @@ export const plusSubscription = { priceRand: 49.99 };
 
 export const emailLink = `mailto:${site.supportEmail}`;
 
-// Absolute, for JSON-LD; the buttons use the relative `site.downloadPath`.
-export const downloadUrl = `${site.url}${site.downloadPath}`;
+// For JSON-LD; the buttons use the relative `site.downloadPath`.
+export const downloadUrl = site.playStoreUrl;
