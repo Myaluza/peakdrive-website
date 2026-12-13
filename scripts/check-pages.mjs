@@ -5,8 +5,9 @@
 //   - no rendering slips ("undefined", "NaN", "[object Object]") in the text;
 //   - the support address is on it, and no WhatsApp support (support is email only);
 //   - no e-hailing company is named (the site says "e-hailing drivers");
-//   - nothing links to an APK or /install (releases are Play-only), and while
-//     downloads are closed nothing links to /download or the Play listing;
+//   - nothing links to an APK or /install (releases are Play-only); while
+//     downloads are closed nothing links to /download or the Play listing, and
+//     while they're open the home page does link to /download;
 //   - the Support page shows every FAQ question, and its FAQPage structured
 //     data has one entry per FAQ.
 //
@@ -89,6 +90,9 @@ for (const page of pages) {
   if (!downloadsOpen) {
     const link = html.match(/href="[^"]*(\/download|play\.google\.com)[^"]*"/);
     if (link) problems.push(`${file}: links to ${link[0]} while downloads are closed`);
+  }
+  if (downloadsOpen && file === "dist/index.html" && !html.includes('href="/download"')) {
+    problems.push(`${file}: downloads are open but nothing links to /download`);
   }
 }
 

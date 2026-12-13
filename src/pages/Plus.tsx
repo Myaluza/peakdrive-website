@@ -20,7 +20,7 @@ export default function Plus() {
     >
       <div className="callout">
         <strong>Your first week is free.</strong> Every new driver gets 7 days of Plus when they
-        sign up. Plus isn&rsquo;t on sale yet: buying it in the app is coming soon.
+        sign up. After that, buy Plus in the app from Google Play.
       </div>
 
       <p>
