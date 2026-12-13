@@ -78,9 +78,9 @@ export const faqs: Faq[] = [
   },
   {
     id: 11,
-    question: "Which cities does Phanda cover?",
+    question: "Which areas does Phanda cover?",
     answer:
-      "Durban and surrounding areas for now — including Umhlanga, Ballito, Pinetown, Westville and Amanzimtoti. Johannesburg, Cape Town and Pretoria are coming soon; you'll see them in the menu, marked as such, until they go live.",
+      "All of KwaZulu-Natal — Durban, Pietermaritzburg, Richards Bay, Newcastle, the South Coast and everywhere in between. You choose what you see: tap the filter on the map, pick your location or a town, and how far to look (10 km up to all of KZN). Your alerts follow the same choice. Johannesburg, Cape Town and Pretoria are coming soon; you'll see them in the menu, marked as such, until they go live.",
   },
   {
     id: 12,
@@ -122,7 +122,7 @@ export const faqs: Faq[] = [
     id: 18,
     question: "Where do rain alerts come from?",
     answer:
-      "From the MET Norway weather forecast for Durban. You get at most one a day, a few hours before rain is due. Turn it off in Alert preferences.",
+      "From the MET Norway weather forecast for the part of KwaZulu-Natal your map is set to (Durban, Pietermaritzburg, Richards Bay, Newcastle, Ladysmith or Port Shepstone, whichever is nearest). You get at most one a day, a few hours before rain is due. Turn it off in Alert preferences.",
   },
   {
     id: 19,

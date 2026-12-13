@@ -50,8 +50,8 @@ const appJsonLd = {
  */
 const liveCityNames = (() => {
   const names = site.cities.filter((c) => c.live).map((c) => c.name);
-  // One live city reads as a region, not a lone dot on the map.
-  if (names.length === 1) return `${names[0]} & surrounds`;
+  // The one live area is a province, which already reads as a region.
+  if (names.length === 1) return names[0];
   if (names.length === 0) return "selected South African cities";
   return `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
 })();
@@ -115,7 +115,7 @@ const legend = [
 export default function Home() {
   return (
     <>
-      <Seo title={`${site.appName}: event map for e-hailing drivers in Durban`} path="/" />
+      <Seo title={`${site.appName}: event map for e-hailing drivers in KwaZulu-Natal`} path="/" />
       <JsonLd data={appJsonLd} />
 
       {/* Hero */}
@@ -224,8 +224,8 @@ export default function Home() {
             <span className="eyebrow">Coverage</span>
             <h2>Where Phanda works</h2>
             <p>
-              Live in {liveCityNames}: {site.serviceArea.join(", ")}. More South African cities are
-              coming soon.
+              Live in {liveCityNames}: {site.serviceArea.join(", ")} and everywhere between. You
+              choose the town and how far to look. More of South Africa is coming soon.
             </p>
           </div>
           <div className="cities">
@@ -244,7 +244,7 @@ export default function Home() {
         <div className="container" style={{ maxWidth: 780 }}>
           <div className="section-head">
             <span className="eyebrow">For event organisers</span>
-            <h2>Organising an event in Durban?</h2>
+            <h2>Organising an event in KwaZulu-Natal?</h2>
             <p>
               List it on Phanda and drivers will be waiting when your crowd heads home. Choose
               &ldquo;I organise events&rdquo; when you sign up in the app, fill in your organiser
@@ -286,9 +286,12 @@ export default function Home() {
             <h2>Ready to stop guessing?</h2>
             <p>
               {site.downloadsOpen ? (
-                <>Phanda is free to use in Durban. Download it and see what&rsquo;s on today.</>
+                <>
+                  Phanda is free to use across KwaZulu-Natal. Download it and see what&rsquo;s on
+                  today.
+                </>
               ) : (
-                <>Phanda is coming soon for drivers in Durban, and it will be free to use.</>
+                <>Phanda is coming soon for drivers in KwaZulu-Natal, and it will be free to use.</>
               )}
             </p>
             <DownloadBadge variant="light" location="cta_band" />

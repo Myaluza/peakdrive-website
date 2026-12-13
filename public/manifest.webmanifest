@@ -1,7 +1,7 @@
 {
   "name": "Phanda",
   "short_name": "Phanda",
-  "description": "Event map for e-hailing drivers in Durban.",
+  "description": "Event map for e-hailing drivers in KwaZulu-Natal.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#0B0814",
