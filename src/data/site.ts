@@ -12,7 +12,7 @@ export const site = {
   tagline: "Know where the events are.",
   // Blurb reused from the app's About screen (app/(main)/about.tsx).
   description:
-    "Phanda helps e-hailing drivers in Durban and the surrounding areas see when concerts, matches and other events finish, and where rides are likely next.",
+    "Phanda helps e-hailing drivers in KwaZulu-Natal see when concerts, matches and other events finish, and where rides are likely next.",
 
   domain: "phandadrive.co.za",
   url: "https://phandadrive.co.za",
@@ -43,25 +43,31 @@ export const site = {
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.myaluza.PeakDrive",
 
   // Keep in sync with the date the legal copy was last edited.
-  lastUpdated: "9 December 2026",
+  lastUpdated: "13 December 2026",
 
   // The single statement of coverage on this site — the home page reads these
   // flags rather than restating coverage in prose.
   //
-  // Durban only, from 2026-10-23: Phanda is getting Durban and its
-  // surrounds working properly before it expands. The other three are paused
-  // in the backend and shown as "coming soon" in the app — keep this file
-  // matching that, and `serviceArea` below matching the backend's 60 km
-  // service area.
+  // KwaZulu-Natal from 2026-12-13 (Durban only from 2026-10-23); drivers
+  // choose a town and distance inside it. The other three are paused in the
+  // backend and shown as "coming soon" in the app — keep this file matching
+  // that, and `serviceArea` below matching the backend's service area.
   cities: [
-    { name: "Durban", live: true },
+    { name: "KwaZulu-Natal", live: true },
     { name: "Johannesburg", live: false },
     { name: "Cape Town", live: false },
     { name: "Pretoria", live: false },
   ] as City[],
 
-  // What "Durban and surrounding areas" means on the ground.
-  serviceArea: ["Durban CBD", "Umhlanga", "Ballito", "Pinetown", "Westville", "Amanzimtoti"],
+  // What "KwaZulu-Natal" means on the ground.
+  serviceArea: [
+    "Durban",
+    "Umhlanga and Ballito",
+    "Pietermaritzburg",
+    "Richards Bay",
+    "Newcastle",
+    "the South Coast",
+  ],
 };
 
 // Phanda Plus prices, paid in the Play Store app through Google Play billing. Read by the /plus page

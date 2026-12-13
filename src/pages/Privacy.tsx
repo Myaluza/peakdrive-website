@@ -64,8 +64,9 @@ export default function Privacy() {
               <td>Account &amp; profile</td>
               <td>
                 Email address and authentication identifiers (you sign in with Google), display
-                name, home city, whether you use Phanda as a driver or an event organiser, and your
-                notification and location preferences.
+                name, home city, whether you use Phanda as a driver or an event organiser, your
+                notification and location preferences, and the area your map shows (a town you
+                picked, or around you, and how far).
               </td>
               <td>To create, secure and manage your account.</td>
             </tr>
@@ -368,7 +369,9 @@ export default function Privacy() {
       </p>
       <p>
         Rain alerts use the <strong>MET Norway</strong> weather forecast. Our server asks it for the
-        forecast at Durban&rsquo;s city centre; your location and account are never sent to it.
+        forecast at six towns across KwaZulu-Natal, and shows you the one nearest the area your map
+        is set to. To choose it, the app tells our server the centre of your map rounded to about 10
+        km, without your account; your location and account are never sent to MET Norway.
       </p>
 
       <h2 id="ads">6. Advertising</h2>
@@ -442,7 +445,7 @@ export default function Privacy() {
         <strong>latest approximate position</strong> against your device so the alert as an event
         gets busy only reaches drivers close enough to get there in time, and so a danger warning
         only reaches drivers within 3 km of it. Without it you still get the alert an hour before,
-        which goes to every driver in the city, but not the other two.
+        which goes to every driver whose chosen area includes the event, but not the other two.
       </p>
       <p>
         Fourth, when you <strong>report danger</strong>, your position at that moment, rounded to
