@@ -79,11 +79,11 @@ The app is released on **Google Play only** (no APK since 9 December 2026);
 the app repo's `docs/RELEASING.md` has the build and upload steps. A new
 version needs no change here.
 
-**Downloads are closed for now.** `downloadsOpen` is false in `src/data/site.ts`,
-so the site says "Coming soon" and `/download` goes to the home page. To open
-them, set it to true and switch the `/download` rule in `public/.htaccess` to
-the Play listing (the rule is there, commented out). The old GitHub releases
-stay up, because phones still on an old APK read them.
+**Downloads are open** (since Phanda went live on Google Play, 12 December
+2026). `downloadsOpen` is true in `src/data/site.ts`, and `/download` in
+`public/.htaccess` redirects to the Play listing. To close them again, set it to
+false (buttons say "Coming soon") and point `/download` back at the home page.
+The old GitHub releases stay up, because phones still on an old APK read them.
 
 ## Unconfirmed values
 

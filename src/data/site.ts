@@ -32,10 +32,10 @@ export const site = {
   supportEmail: "support@phandadrive.co.za",
 
   packageId: "com.myaluza.PeakDrive",
-  // False until the app opens to the public: buttons say "Coming soon". To
-  // open, set this to true and switch the `/download` rule in public/.htaccess
-  // to the Play listing.
-  downloadsOpen: false,
+  // Open since Phanda went live on Google Play (12 December 2026). Setting it
+  // to false turns every button back into "Coming soon"; switch the `/download`
+  // rule in public/.htaccess back to the home page at the same time.
+  downloadsOpen: true,
   // The app is released on Google Play only (no APK since 9 December 2026).
   // Every button links to `/download`, a redirect in public/.htaccess to the
   // Play listing, so a new version needs no change here.
