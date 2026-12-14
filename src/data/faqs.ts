@@ -164,7 +164,13 @@ export const faqs: Faq[] = [
     id: 26,
     question: "What are the red hotspot circles on the map?",
     answer:
-      "Places where hijackings or robberies are often reported. Some come from public reports, such as police or news, and tapping the pin shows the source. Others appear where drivers confirmed 3 or more hijackings or robberies within about 500 m in the last 90 days. When you enter one while Phanda is open, you get a warning, at most once per place every 6 hours, even in quiet hours. Turn it off in Alert preferences, under Hotspot warnings. Hotspots are a guide, not a guarantee, so stay alert everywhere. They're free for everyone.",
+      "Places where hijackings or robberies are often reported. Some come from public reports, such as police or news, and tapping the pin shows the source. Others appear where drivers confirmed 3 or more hijackings or robberies within about 500 m in the last 90 days. When you enter one while Phanda is open, or at any time with Safety while driving on, you get a warning, at most once per place every 6 hours, even in quiet hours. Turn it off in Alert preferences, under Hotspot warnings. Hotspots are a guide, not a guarantee, so stay alert everywhere. They're free for everyone.",
+  },
+  {
+    id: 27,
+    question: "What is Safety while driving?",
+    answer:
+      "A switch in Safety that lets Phanda use your location in the background, even when the app is closed, so it can warn you when you drive into a hijacking hotspot, and so warnings about danger other drivers confirm within 3 km reach you on the road. It's off until you turn it on, and a notification shows the whole time it's running. Your position is rounded to about 1 km before it leaves your phone, and Phanda keeps one position for your phone, never a trail. Turn it off in Safety at any time; switching Location off or signing out turns it off too. Some phones stop apps in the background to save battery, so the setup screen shows how to keep it running. It's free for everyone.",
   },
   {
     id: 25,
