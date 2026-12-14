@@ -162,7 +162,8 @@ export default function Privacy() {
                 To warn other drivers. They see a marker, its kind, its age and how many drivers
                 confirmed or disputed it, never who reported it. Your account is used to limit how
                 often you can report, to stop one driver voting twice, and to look into false
-                reports.
+                reports. Confirmed hijacking and robbery reports are also kept, without your
+                account, to show hotspots.
               </td>
             </tr>
             <tr>
@@ -450,7 +451,8 @@ export default function Privacy() {
       <p>
         Fourth, when you <strong>report danger</strong>, your position at that moment, rounded to
         about 110 metres, is saved with the report and shown to other drivers as a marker, without
-        your name.
+        your name. If another driver confirms a hijacking or robbery, its place, kind and date are
+        kept for 12 months with no link to you, so repeated places can be shown as hotspots.
       </p>
       <p>
         Fifth, if you start a <strong>shift check-in</strong>, your latest position is saved against
@@ -560,8 +562,14 @@ export default function Privacy() {
           <strong>Live reports</strong> — shown for 30 minutes and deleted after 24 hours.
         </li>
         <li>
-          <strong>Danger reports and the answers to them</strong> — shown for 3 to 6 hours and
+          <strong>Danger reports and the answers to them</strong> — shown for 1 to 6 hours and
           deleted after 30 days, so false reports can be looked into.
+        </li>
+        <li>
+          <strong>Hotspot history</strong> — when a hijacking or robbery report that another driver
+          confirmed is deleted after 30 days, a copy of its place (rounded to about 110 metres),
+          kind and date is kept for 12 months, with no account or other link to you, so places with
+          repeated reports can be shown as hotspots.
         </li>
         <li>
           <strong>Shift check-ins</strong>, with their saved position — deleted 7 days after they
