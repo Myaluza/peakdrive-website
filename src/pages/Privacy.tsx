@@ -175,10 +175,19 @@ export default function Privacy() {
                 to messages from Phanda on WhatsApp.
               </td>
               <td>
-                So the SOS button can open WhatsApp to them, and, if you use shift check-in, so we
-                can message them when you miss one. Add only someone who is happy to be your
-                contact; they can reply STOP at any time.
+                So the SOS button can open a text or WhatsApp to them and get a call to them ready,
+                and, if you use shift check-in, so we can message them when you miss one. Add only
+                someone who is happy to be your contact; they can reply STOP at any time.
               </td>
+            </tr>
+            <tr>
+              <td>Feedback</td>
+              <td>
+                What you send from &ldquo;Send feedback&rdquo; or the &ldquo;How&rsquo;s Phanda
+                working for you?&rdquo; card: the topic or your answer, your message, and the app
+                version and phone model it came from.
+              </td>
+              <td>To fix problems and decide what to improve. Nobody else sees it.</td>
             </tr>
             <tr>
               <td>Shift check-in</td>
@@ -592,6 +601,9 @@ export default function Privacy() {
         <li>
           <strong>Trusted contact</strong> — kept until you remove or change them in Safety, or
           delete your account.
+        </li>
+        <li>
+          <strong>Feedback</strong> — deleted after 12 months, or sooner with your account.
         </li>
         <li>
           <strong>Ride reports and event ratings</strong> — kept while your account exists, and
