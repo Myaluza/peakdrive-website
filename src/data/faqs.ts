@@ -158,7 +158,7 @@ export const faqs: Faq[] = [
     id: 24,
     question: "What does the SOS button do?",
     answer:
-      "The red SOS button on the map opens your phone app ready to call the police (10111), 112 or an ambulance (10177). It can also send someone a map link to where you are, through any app you choose, or straight to your trusted contact on WhatsApp if you've added one in Safety. Phanda never calls anyone for you and doesn't keep your location from it. It's free for everyone.",
+      "The red SOS button on the map opens your phone app ready to call the police (10111), 112 or an ambulance (10177). It can also send someone a map link to where you are, through any app you choose. If you've added a trusted contact in Safety, one tap opens a text to them with the link and then opens your phone app ready to call them; texts need airtime but no data. You can also send the link to them on WhatsApp. Phanda never calls anyone for you and doesn't keep your location from it. It's free for everyone.",
   },
   {
     id: 26,
