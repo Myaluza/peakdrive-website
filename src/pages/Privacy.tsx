@@ -73,13 +73,15 @@ export default function Privacy() {
             <tr>
               <td>Location</td>
               <td>
-                Approximate and precise device location while the app is in use, plus a single
-                stored <strong>approximate</strong> position (roughly which area you're in) held
-                against your device while Location is switched on.
+                Approximate and precise device location while the app is in use, and — only if you
+                switch on <strong>Safety while driving</strong> — in the background, even when the
+                app is closed. Plus a single stored <strong>approximate</strong> position (roughly
+                which area you're in) held against your device while Location is switched on.
               </td>
               <td>
-                To centre the map on you and show nearby busy circles, and to work out how long
-                you'd need to reach an event so an event alert arrives in time to be useful. We keep
+                To centre the map on you and show nearby busy circles, to work out how long you'd
+                need to reach an event so an event alert arrives in time to be useful, and — with
+                Safety while driving on — to warn you about hotspots and danger near you. We keep
                 only your latest approximate position — never a history of where you've been — and
                 it is deleted the moment you switch Location off, or after 7 days without an update.
               </td>
@@ -470,6 +472,17 @@ export default function Privacy() {
         location in the background for this. The <strong>SOS button</strong> reads your position
         only to put it in a message you send yourself; we don&rsquo;t receive it.
       </p>
+      <p>
+        Sixth, only if you switch on <strong>Safety while driving</strong> (in the app&rsquo;s
+        Safety screen; it is off until you do), Phanda reads your location{" "}
+        <strong>in the background, even when the app is closed or not in use</strong>, about every
+        30 seconds, while a notification shows the whole time. On your phone, it is used to warn you
+        when you enter a hijacking hotspot. It also keeps the stored approximate position described
+        above up to date — refreshed when you&rsquo;ve moved about 2 km or every 30 minutes — so
+        danger warnings from other drivers reach you on the road. Nothing else is sent or kept: no
+        route, no trail and no history. Turn it off in Safety at any time; switching Location off,
+        removing the &ldquo;Allow all the time&rdquo; permission or signing out turns it off too.
+      </p>
       <p>What that does and doesn't mean:</p>
       <ul>
         <li>
@@ -478,7 +491,8 @@ export default function Privacy() {
         </li>
         <li>
           It is refreshed only when you have moved a meaningful distance or the stored position has
-          become stale, not continuously, and only while the app is open.
+          become stale, not continuously — while the app is open, or in the background only with
+          Safety while driving on.
         </li>
         <li>It is never shown to other drivers and never used to advertise to you.</li>
         <li>
