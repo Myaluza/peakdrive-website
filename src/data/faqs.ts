@@ -152,13 +152,19 @@ export const faqs: Faq[] = [
     id: 23,
     question: "How do I warn other drivers about danger?",
     answer:
-      "Pull over first. Tap Report on the map, then Report danger, and pick a hijacking, robbery, blocked road, protest or other danger. It marks where you are, without your name, for 6 hours for a hijacking or robbery and 3 hours for the rest. Other drivers can tap it and say it's still there or not. Once another driver confirms it, drivers within 3 km get a warning, even in quiet hours (turn it off in Alert preferences). Reports that more drivers dispute disappear. Reports come from drivers and aren't checked by Phanda, so if you're in danger, call for help first.",
+      "Pull over first. Tap Report on the map, then Report danger, and pick a hijacking, robbery, accident, heavy traffic, blocked road, protest or other danger. It marks where you are, without your name, for 6 hours for a hijacking or robbery, 2 hours for an accident, 1 hour for heavy traffic and 3 hours for the rest. Other drivers can tap it and say it's still there or not. Once another driver confirms it, drivers within 3 km get a warning, even in quiet hours (turn it off in Alert preferences). Reports that more drivers dispute disappear. Reports come from drivers and aren't checked by Phanda, so if you're in danger, call for help first.",
   },
   {
     id: 24,
     question: "What does the SOS button do?",
     answer:
       "The red SOS button on the map opens your phone app ready to call the police (10111), 112 or an ambulance (10177). It can also send someone a map link to where you are, through any app you choose, or straight to your trusted contact on WhatsApp if you've added one in Safety. Phanda never calls anyone for you and doesn't keep your location from it. It's free for everyone.",
+  },
+  {
+    id: 26,
+    question: "What are the red hotspot circles on the map?",
+    answer:
+      "Places where hijackings or robberies are often reported. Some come from public reports, such as police or news, and tapping the pin shows the source. Others appear where drivers confirmed 3 or more hijackings or robberies within about 500 m in the last 90 days. When you enter one while Phanda is open, you get a warning, at most once per place every 6 hours, even in quiet hours. Turn it off in Alert preferences, under Hotspot warnings. Hotspots are a guide, not a guarantee, so stay alert everywhere. They're free for everyone.",
   },
   {
     id: 25,
