@@ -65,6 +65,7 @@ export default function DeleteAccount() {
         </li>
         <li>your ride reports, live reports, danger reports and event ratings;</li>
         <li>your trusted contact and your shift check-ins;</li>
+        <li>any feedback you sent from the app;</li>
         <li>your invite code and the record of who invited you;</li>
         <li>
           any ad-free time and free Plus days you were given, and your Plus subscription status;

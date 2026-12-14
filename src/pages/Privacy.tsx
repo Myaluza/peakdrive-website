@@ -179,6 +179,15 @@ export default function Privacy() {
               </td>
             </tr>
             <tr>
+              <td>Feedback</td>
+              <td>
+                What you send from &ldquo;Send feedback&rdquo; or the &ldquo;How&rsquo;s Phanda
+                working for you?&rdquo; card: the topic or your answer, your message, and the app
+                version and phone model it came from.
+              </td>
+              <td>To fix problems and decide what to improve. Nobody else sees it.</td>
+            </tr>
+            <tr>
               <td>Shift check-in</td>
               <td>
                 If you ask Phanda to check on you during a shift: the time you&rsquo;ll check in by,
@@ -578,6 +587,9 @@ export default function Privacy() {
         <li>
           <strong>Trusted contact</strong> — kept until you remove or change them in Safety, or
           delete your account.
+        </li>
+        <li>
+          <strong>Feedback</strong> — deleted after 12 months, or sooner with your account.
         </li>
         <li>
           <strong>Ride reports and event ratings</strong> — kept while your account exists, and
