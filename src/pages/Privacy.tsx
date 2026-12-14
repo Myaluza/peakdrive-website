@@ -173,9 +173,9 @@ export default function Privacy() {
                 to messages from Phanda on WhatsApp.
               </td>
               <td>
-                So the SOS button can open WhatsApp to them, and, if you use shift check-in, so we
-                can message them when you miss one. Add only someone who is happy to be your
-                contact; they can reply STOP at any time.
+                So the SOS button can open a text or WhatsApp to them and get a call to them ready,
+                and, if you use shift check-in, so we can message them when you miss one. Add only
+                someone who is happy to be your contact; they can reply STOP at any time.
               </td>
             </tr>
             <tr>
