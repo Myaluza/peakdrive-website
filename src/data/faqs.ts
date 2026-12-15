@@ -164,7 +164,7 @@ export const faqs: Faq[] = [
     id: 26,
     question: "What are the red hotspot circles on the map?",
     answer:
-      "Places where hijackings or robberies are often reported. Some come from public reports, such as police or news, and tapping the pin shows the source. Others appear where drivers confirmed 3 or more hijackings or robberies within about 500 m in the last 90 days. When you enter one while Phanda is open, or at any time with Safety while driving on, you get a warning, at most once per place every 6 hours, even in quiet hours. Turn it off in Alert preferences, under Hotspot warnings. Hotspots are a guide, not a guarantee, so stay alert everywhere. They're free for everyone.",
+      "Places where hijackings or robberies keep happening. Some are places e-hailing drivers in KZN told us they avoid, which we check and add one by one; tapping the pin shows where a hotspot comes from. Others appear on their own where drivers confirmed 3 or more hijackings or robberies within about 500 m in the last 90 days, so report them: tap Report on the map, then Report danger. When you enter one while Phanda is open, or at any time with Safety while driving on, you get a warning, at most once per place every 6 hours, even in quiet hours. Turn it off in Alert preferences, under Hotspot warnings. Hotspots are a guide, not a guarantee, so stay alert everywhere. They're free for everyone.",
   },
   {
     id: 27,
