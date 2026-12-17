@@ -50,7 +50,7 @@ export const faqs: Faq[] = [
     id: 6,
     question: "I'm getting too many alerts.",
     answer:
-      "Settings → Alert preferences. Raise the busyness floor so we only tell you about events worth the drive, and deselect the categories you never work — airport arrivals without the nightlife, say. Changes take effect immediately.",
+      "Settings → Alert preferences. Raise the busyness floor so we only tell you about events worth the drive, and deselect the categories you never work. Airport and cruise arrival alerts are off until you tick them there. Changes take effect immediately.",
   },
   {
     id: 7,
