@@ -26,7 +26,7 @@ export const faqs: Faq[] = [
     id: 2,
     question: "Why can't I see any busy circles on the map?",
     answer:
-      "A circle only appears during an event's busy window, which grows with how busy it's expected to be: from 10 minutes before a quiet event ends until 20 minutes after, up to 30 minutes before and an hour after for a very busy one. No busy window lasts longer than 90 minutes. If nothing is showing, nothing is in that window right now. Drag the events sheet up from the bottom to see what's coming later today, with each event's busy window.",
+      "A circle only appears during an event's busy window, which grows with how busy it's expected to be: from 10 minutes before a quiet event ends until 20 minutes after, up to 30 minutes before and an hour after for a very busy one. No busy window lasts longer than 90 minutes. If nothing is showing, nothing is in that window right now. Drag the events sheet up from the bottom to see what's coming later today, with each event's busy window. Airport and cruise arrivals are off until you switch them on with the filter button at the top of the map.",
   },
   {
     id: 3,
@@ -50,7 +50,7 @@ export const faqs: Faq[] = [
     id: 6,
     question: "I'm getting too many alerts.",
     answer:
-      "Settings → Alert preferences. Raise the busyness floor so we only tell you about events worth the drive, and deselect the categories you never work — airport arrivals without the nightlife, say. Changes take effect immediately.",
+      "Settings → Alert preferences. Raise the busyness floor so we only tell you about events worth the drive, and deselect the categories you never work. Airport and cruise arrival alerts are off until you tick them there. Changes take effect immediately.",
   },
   {
     id: 7,
