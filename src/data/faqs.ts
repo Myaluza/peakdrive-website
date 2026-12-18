@@ -44,7 +44,7 @@ export const faqs: Faq[] = [
     id: 5,
     question: "When do event alerts arrive?",
     answer:
-      "There are two, and you can switch either off under Settings → Alert preferences. The first comes an hour before an event ends, wherever you are in the city, so you have time to move. The second comes as it gets busy, 15 to 30 minutes before the end (earlier for busier events), and only if you're already close by. That one needs Location switched on. Phanda Plus adds a third, 90 minutes before the end.",
+      "There are two, and you can switch either off under Settings → Alert preferences. The first comes an hour before an event ends, wherever you are in the city, so you have time to move. The second comes as it gets busy, 15 to 30 minutes before the end (earlier for busier events), and only if you're already close by: within 3 km of a small event, 5 km of a medium one, 10 km of a big one and 15 km of the biggest. That one needs Location switched on, and Phanda needs to have seen where you are in the last hour: opening Phanda does that, and so does Safety while driving. Phanda Plus adds a third, 90 minutes before the end.",
   },
   {
     id: 6,
