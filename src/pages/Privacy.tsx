@@ -334,8 +334,9 @@ export default function Privacy() {
           page requested), and any emails you send us.
         </li>
         <li>
-          <strong>GitHub</strong> — storage for encrypted backups of our database, which include
-          account data. Backups are kept for up to 90 days and then deleted.
+          <strong>GitHub</strong> and <strong>Google Drive</strong> — storage for encrypted backups
+          of our database, which include account data. Backups are kept for up to 90 days and then
+          deleted.
         </li>
         <li>
           <strong>Expo</strong> — push notification relay for older versions of the app. It receives
@@ -675,8 +676,9 @@ export default function Privacy() {
         on these recipients being bound by laws or agreements that provide protection substantially
         similar to POPIA — the European Union's data protection regime (GDPR) offers a comparable
         standard — and we transfer only the limited data described in this policy. Our encrypted
-        database backups are stored with GitHub, which may process data in the United States and
-        elsewhere, and this website is hosted by Cyber Circuit on a server in Germany.
+        database backups are stored with GitHub and on Google Drive, which may process data in the
+        United States and elsewhere, and this website is hosted by Cyber Circuit on a server in
+        Germany.
       </p>
 
       <h2 id="changes">17. Changes to this policy</h2>
