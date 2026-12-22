@@ -98,7 +98,7 @@ export const faqs: Faq[] = [
     id: 14,
     question: "How do I delete my account?",
     answer:
-      "Menu → Settings → Delete Account. You'll be asked to confirm, and then your account and everything associated with it is permanently deleted, in line with POPIA.",
+      "Menu → Settings → Delete Account. You'll be asked to confirm, and then your account and everything associated with it is permanently deleted, in line with POPIA. If you pay for Plus every month, cancel it in Google Play first: Google bills the subscription, so deleting your account doesn't stop the charge.",
   },
   {
     id: 15,
@@ -116,7 +116,7 @@ export const faqs: Faq[] = [
     id: 17,
     question: "Who can see my shifts and earnings?",
     answer:
-      "Nobody but you. The shift log is stored only on your phone and is never sent to Phanda. Uninstalling the app deletes it.",
+      "Nobody but you. The shift log is stored only on your phone and is never sent to Phanda. Logging out or uninstalling the app deletes it.",
   },
   {
     id: 18,
@@ -164,7 +164,7 @@ export const faqs: Faq[] = [
     id: 26,
     question: "What are the red hotspot circles on the map?",
     answer:
-      "Places where hijackings or robberies keep happening. Some are places e-hailing drivers in KZN told us they avoid, which we check and add one by one; tapping the pin shows where a hotspot comes from. Others appear on their own where drivers confirmed 3 or more hijackings or robberies within about 500 m in the last 90 days, so report them: tap Report on the map, then Report danger. When you enter one while Phanda is open, or at any time with Safety while driving on, you get a warning, at most once per place every 6 hours, even in quiet hours. Turn it off in Alert preferences, under Hotspot warnings. Hotspots are a guide, not a guarantee, so stay alert everywhere. They're free for everyone.",
+      "Places where hijackings or robberies keep happening. Some are places e-hailing drivers in KZN told us they avoid, which we check and add one by one; tapping the pin shows where a hotspot comes from. Others appear on their own where drivers confirmed hijackings or robberies within about 500 m on 3 or more days in the last 90, so report them: tap Report on the map, then Report danger. When you enter one while Phanda is open, or at any time with Safety while driving on, you get a warning, at most once per place every 6 hours, even in quiet hours. Turn it off in Alert preferences, under Hotspot warnings. Hotspots are a guide, not a guarantee, so stay alert everywhere. They're free for everyone.",
   },
   {
     id: 27,

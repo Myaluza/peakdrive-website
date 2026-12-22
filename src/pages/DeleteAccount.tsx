@@ -17,6 +17,12 @@ export default function DeleteAccount() {
         it at any time. There are two ways to do it.
       </p>
 
+      <div className="callout">
+        <strong>If you pay for Plus every month:</strong> cancel the subscription in Google Play
+        first. Google bills it, so deleting your {site.appName} account doesn&apos;t stop the
+        charge.
+      </div>
+
       <h2 id="in-app">Option 1 — Delete in the app (fastest)</h2>
       <div className="callout">
         <strong>In the {site.appName} app:</strong>

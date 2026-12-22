@@ -264,8 +264,8 @@ export default function Privacy() {
 
       <p>
         <strong>Not collected:</strong> the shift and earnings log in the app is stored only on your
-        phone. We never receive your shifts, hours or earnings, and uninstalling the app deletes
-        them. Read-aloud alerts use your phone&rsquo;s own text-to-speech.
+        phone. We never receive your shifts, hours or earnings, and logging out or uninstalling the
+        app deletes them. Read-aloud alerts use your phone&rsquo;s own text-to-speech.
       </p>
 
       <h2 id="how-we-use">3. How we use your information</h2>
