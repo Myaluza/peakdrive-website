@@ -44,13 +44,13 @@ export const faqs: Faq[] = [
     id: 5,
     question: "When do event alerts arrive?",
     answer:
-      "There are two, and you can switch either off under Settings → Alert preferences. The first comes an hour before an event ends, anywhere in your area, so you have time to move. The second comes as it gets busy, 15 to 30 minutes before the end (earlier for busier events), and only if you're already close by: within 3 km of a small event, 5 km of a medium one, 10 km of a big one and 15 km of the biggest. That one needs Location switched on, and Phanda needs to have seen where you are in the last hour: opening Phanda does that, and so does Safety while driving. Phanda Plus adds a third, 90 minutes before the end. Events that end around the same time within 5 km of each other share one alert that lists them, and ones further apart each get their own.",
+      "There are two, and you can switch either off under Settings → Alert preferences, where you also choose how busy an event has to be. The first comes an hour before an event ends, anywhere in your area, so you have time to move. The second comes as it gets busy, 15 to 30 minutes before the end (earlier for busier events), and only if you're already close by: within 3 km of a small event, 5 km of a medium one, 10 km of a big one and 15 km of the biggest. That one needs Location switched on, and Phanda needs to have seen where you are in the last hour: opening Phanda does that, and so does Safety while driving. Phanda Plus adds a third, 90 minutes before the end. Events that end around the same time within 5 km of each other share one alert that lists them, and ones further apart each get their own.",
   },
   {
     id: 6,
     question: "I'm getting too many alerts.",
     answer:
-      "Settings → Alert preferences. Raise the busyness floor so we only tell you about events worth the drive, and deselect the categories you never work. Airport and cruise arrival alerts are off until you tick them there. Changes take effect immediately.",
+      'Settings → Alert preferences. Under "How busy it has to be", pick a higher level to hear only about busier events. New accounts start on Medium and up, and Everything adds the quiet ones. Deselect the categories you never work. Airport and cruise arrival alerts are off until you tick them there. Changes take effect immediately.',
   },
   {
     id: 7,
