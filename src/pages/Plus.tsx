@@ -25,7 +25,7 @@ export default function Plus() {
 
       <p>
         {site.appName} is free to use. Plus is for drivers who want to plan their shifts and see
-        what their hours really earn. One extra trip a month pays for it.
+        what their hours really earn.
       </p>
 
       <h2 id="free">What&rsquo;s free for everyone</h2>
