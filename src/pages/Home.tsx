@@ -81,12 +81,12 @@ const features = [
   {
     icon: <CalendarIcon />,
     title: "Plan your shift around what's on",
-    body: "See when concerts, matches and festivals should finish and how busy each could get. With Plus, the shift planner puts every busy window until 06:00 on one timeline. Only events with real finish times are shown.",
+    body: "See when concerts, matches and festivals should finish and how busy each could get. With Plus, the shift planner puts every busy window until 06:00 on one timeline. We never guess a finish time: if an organiser doesn't give one, you choose whether to see the event.",
   },
   {
     icon: <BellIcon />,
     title: "Get there in time",
-    body: "Get a heads-up an hour before an event ends, a second as it gets busy if you're nearby, and a warning a few hours before rain.",
+    body: "Get a heads-up an hour before an event starts, another an hour before it ends, a third as it gets busy if you're nearby, and a warning a few hours before rain.",
   },
   {
     icon: <PeopleIcon />,

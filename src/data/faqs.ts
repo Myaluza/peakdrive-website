@@ -35,16 +35,22 @@ export const faqs: Faq[] = [
       "Colour is expected demand — yellow is low, orange medium, deep orange high, red very high. Size is the actual ground the crowd covers, measured from the venue: an airport's circle is genuinely wide, a small bar's is tight. The circle also shrinks as the busy window passes, so what you see is how much of it is left.",
   },
   {
+    id: 28,
+    question: "What are the small clock pins on the map?",
+    answer:
+      'Events whose organiser says when they start but not when they finish. Phanda never guesses a finish, so these have no busy circle, no alert about them ending, no "I\'m going" and no verdict. You still see the start time and how big a crowd to expect: the ring uses the same colours as the circles. You choose whether to see them when you first use Phanda, and you can change it in Settings → Events with no finish time. They leave the map at 06:00 the next morning. If the organiser gives a finish time later, the event becomes a normal one.',
+  },
+  {
     id: 4,
     question: 'What does "I\'m going" do?',
     answer:
-      "It adds you to the count on that event, and every other driver sees it. That's deliberate. If twelve drivers have already said they're heading to one venue, you're joining a queue — and you'll usually do better at the quieter event three kilometres away. About 30 minutes before the busy window starts, we send you a reminder in place of the hour-before alert, even if your alert settings would skip that event. Quiet hours still apply. Tap it again to remove yourself.",
+      "It adds you to the count on that event, and every other driver sees it. That's deliberate. If twelve drivers have already said they're heading to one venue, you're joining a queue — and you'll usually do better at the quieter event three kilometres away. About 30 minutes before the busy window starts, we send you a reminder in place of the alert an hour before it ends, even if your alert settings would skip that event. Quiet hours still apply. Tap it again to remove yourself.",
   },
   {
     id: 5,
     question: "When do event alerts arrive?",
     answer:
-      "There are two, and you can switch either off under Settings → Alert preferences, where you also choose how busy an event has to be. The first comes an hour before an event ends, anywhere in your area, so you have time to move. The second comes as it gets busy, 15 to 30 minutes before the end (earlier for busier events), and only if you're already close by: within 3 km of a small event, 5 km of a medium one, 10 km of a big one and 15 km of the biggest. That one needs Location switched on, and Phanda needs to have seen where you are in the last hour: opening Phanda does that, and so does Safety while driving. Phanda Plus adds a third, 90 minutes before the end. Events that end around the same time within 5 km of each other share one alert that lists them, and ones further apart each get their own.",
+      "There are three, and you can switch any of them off under Settings → Alert preferences, where you also choose how busy an event has to be. The first comes an hour before an event starts, because people need rides there too. The second comes an hour before it ends, so you have time to move. Both reach you anywhere in your area. The third comes as it gets busy, 15 to 30 minutes before the end (earlier for busier events), and only if you're already close by: within 3 km of a small event, 5 km of a medium one, 10 km of a big one and 15 km of the biggest. That one needs Location switched on, and Phanda needs to have seen where you are in the last hour: opening Phanda does that, and so does Safety while driving. Phanda Plus adds one more, 90 minutes before the end. Events that start or end around the same time within 5 km of each other share one alert that lists them, and ones further apart each get their own.",
   },
   {
     id: 6,
@@ -62,7 +68,7 @@ export const faqs: Faq[] = [
     id: 8,
     question: "Can I add an event that's missing?",
     answer:
-      "Event organisers and the Phanda team add events. If you know of one that's missing, use Email Support at the bottom of this screen with its name, venue, date and both times, and we'll check it and add it. If you organise events yourself, you can list them: see \"I organise events. Can I list them?\"",
+      "Event organisers and the Phanda team add events. If you know of one that's missing, use Email Support at the bottom of this screen with its name, venue, date and times, and we'll check it and add it. If you organise events yourself, you can list them: see \"I organise events. Can I list them?\"",
   },
   {
     id: 9,
@@ -140,7 +146,7 @@ export const faqs: Faq[] = [
     id: 21,
     question: "What's free, and what does Phanda Plus add?",
     answer:
-      "Free for everyone: the live map with busy circles, the events list with each event's details, the hour-before and as-it-gets-busy alerts, live reports, the SOS button and danger reports, and your shift log with this week's totals and best hours. Plus adds the shift planner, a worth-it verdict on every event (without Plus, a short ad shows it for one event), earnings insights, a 90-minute alert, quiet hours and a distance limit for alerts, offline use and no ads. New drivers get their first week of Plus free, and each driver you invite adds a day.",
+      "Free for everyone: the live map with busy circles, the events list with each event's details, the alerts an hour before an event starts, an hour before it ends and as it gets busy, live reports, the SOS button and danger reports, and your shift log with this week's totals and best hours. Plus adds the shift planner, a worth-it verdict on every event (without Plus, a short ad shows it for one event), earnings insights, a 90-minute alert, quiet hours and a distance limit for alerts, offline use and no ads. New drivers get their first week of Plus free, and each driver you invite adds a day.",
   },
   {
     id: 22,
