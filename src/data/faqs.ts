@@ -38,7 +38,7 @@ export const faqs: Faq[] = [
     id: 28,
     question: "What are the small clock pins on the map?",
     answer:
-      'Events whose organiser says when they start but not when they finish. Phanda never guesses a finish, so these have no busy circle, no alert about them ending, no "I\'m going" and no verdict. You still see the start time and how big a crowd to expect: the ring uses the same colours as the circles. You choose whether to see them when you first use Phanda, and you can change it in Settings → Events with no finish time. They leave the map at 06:00 the next morning. If the organiser gives a finish time later, the event becomes a normal one.',
+      'Events whose organiser says when they start but not when they finish. Phanda never guesses a finish, so their cards say "until late" and they have no busy circle, no alert about them ending, no "I\'m going" and no verdict. You still see the start time and how big a crowd to expect: the ring uses the same colours as the circles. You choose whether to see them when you first use Phanda, and you can change it in Settings → Events with no finish time. They leave the map at 06:00 the next morning. If the organiser gives a finish time later, the event becomes a normal one.',
   },
   {
     id: 4,
