@@ -184,8 +184,9 @@ export default function Privacy() {
               <td>Feedback</td>
               <td>
                 What you send from &ldquo;Send feedback&rdquo; or the &ldquo;How&rsquo;s Phanda
-                working for you?&rdquo; card: the topic or your answer, your message, and the app
-                version and phone model it came from.
+                working for you?&rdquo; card: the topic or your answer, your message, the app
+                version and phone model it came from, whether alerts and location are allowed on
+                that phone, and how old your last saved position is (not the position itself).
               </td>
               <td>To fix problems and decide what to improve. Nobody else sees it.</td>
             </tr>
