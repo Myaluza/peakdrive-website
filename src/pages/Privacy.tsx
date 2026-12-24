@@ -458,8 +458,9 @@ export default function Privacy() {
         Third, if you have both Location and Notifications switched on, we store your{" "}
         <strong>latest approximate position</strong> against your device so the alert as an event
         gets busy only reaches drivers close enough to get there in time, and so a danger warning
-        only reaches drivers within 3 km of it. Without it you still get the alert an hour before,
-        which goes to every driver whose chosen area includes the event, but not the other two.
+        only reaches drivers within 3 km of it. Without it you still get the alerts an hour before
+        an event starts and ends, which go to every driver whose chosen area includes the event, but
+        not the other two.
       </p>
       <p>
         Fourth, when you <strong>report danger</strong>, your position at that moment, rounded to
@@ -517,9 +518,9 @@ export default function Privacy() {
       </p>
       <p>
         How many alerts you receive is governed by your own settings, not by a daily limit we
-        impose. In <strong>Alert preferences</strong> you choose whether to get the early and nearby
-        alerts, the minimum busyness worth alerting you about, and which kinds of event count. There
-        is no cap beyond those choices.
+        impose. In <strong>Alert preferences</strong> you choose whether to get the start, early and
+        nearby alerts, the minimum busyness worth alerting you about, and which kinds of event
+        count. There is no cap beyond those choices.
       </p>
       <p>
         You can turn notifications off at any time in <strong>Settings</strong>, which deletes your

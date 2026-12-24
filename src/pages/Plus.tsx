@@ -32,7 +32,8 @@ export default function Plus() {
       <ul>
         <li>The live map with busy circles, and the list of what&rsquo;s on.</li>
         <li>
-          An alert an hour before an event ends, and another as it gets busy if you&rsquo;re nearby.
+          Alerts an hour before an event starts, an hour before it ends, and as it gets busy if
+          you&rsquo;re nearby.
         </li>
         <li>Other drivers&rsquo; live reports of where it&rsquo;s busy or dead.</li>
         <li>Your shift and earnings log, with this week&rsquo;s totals and your best hours.</li>
