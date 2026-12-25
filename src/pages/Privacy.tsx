@@ -186,7 +186,9 @@ export default function Privacy() {
                 What you send from &ldquo;Send feedback&rdquo; or the &ldquo;How&rsquo;s Phanda
                 working for you?&rdquo; card: the topic or your answer, your message, the app
                 version and phone model it came from, whether alerts and location are allowed on
-                that phone, and how old your last saved position is (not the position itself).
+                that phone, how old your last saved position is (not the position itself), and the
+                number of the last error on that phone, if there was one. Without a connection it
+                waits on your phone, for up to a week, until it can be sent.
               </td>
               <td>To fix problems and decide what to improve. Nobody else sees it.</td>
             </tr>
