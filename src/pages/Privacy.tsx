@@ -139,8 +139,8 @@ export default function Privacy() {
                 To show other drivers how many are heading to the same place, so you can judge
                 whether an event is worth the drive. Other drivers, and the organiser of an event
                 listed by its organiser, see only the count, never who. We also use it to remind you
-                before that event gets busy, and to tell you if our team changes its date, time or
-                place, or takes it off the map.
+                before that event gets busy, and to tell you if its date, time or place changes, or
+                it&rsquo;s taken off the map.
               </td>
             </tr>
             <tr>

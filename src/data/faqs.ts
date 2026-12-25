@@ -44,7 +44,7 @@ export const faqs: Faq[] = [
     id: 4,
     question: 'What does "I\'m going" do?',
     answer:
-      "It adds you to the count on that event, and every other driver sees it. That's deliberate. If twelve drivers have already said they're heading to one venue, you're joining a queue — and you'll usually do better at the quieter event three kilometres away. About 30 minutes before the busy window starts, we send you a reminder in place of the alert an hour before it ends, even if your alert settings would skip that event. If our team changes that event's date, time or place, or takes it off the map, we send you a message too. Quiet hours still apply. Tap it again to remove yourself.",
+      "It adds you to the count on that event, and every other driver sees it. That's deliberate. If twelve drivers have already said they're heading to one venue, you're joining a queue — and you'll usually do better at the quieter event three kilometres away. About 30 minutes before the busy window starts, we send you a reminder in place of the alert an hour before it ends, even if your alert settings would skip that event. If that event's date, time or place changes, or it's taken off the map, we send you a message too. Quiet hours still apply. Tap it again to remove yourself.",
   },
   {
     id: 5,
@@ -134,7 +134,7 @@ export const faqs: Faq[] = [
     id: 19,
     question: "I organise events. Can I list them?",
     answer:
-      "Yes. Choose 'I organise events' when you sign up, or switch in Settings. Fill in your organiser profile and we'll verify you once. Type an event in, or pick screenshots of your posters or listings: we read the details for you, and you check them and fix anything wrong before you submit. You can add a link to the event's page or tickets, which drivers can open from the event's details. Each event you submit is checked online and goes live on drivers' maps as soon as it's confirmed. If we can't confirm it, we review it first. You can change times or cancel. Drivers only see your organisation name.",
+      "Yes. Choose 'I organise events' when you sign up, or switch in Settings. Fill in your organiser profile and we'll verify you once. Type an event in, or pick screenshots of your posters or listings: we read the details for you, and you check them and fix anything wrong before you submit. You can add a link to the event's page or tickets, which drivers can open from the event's details. Each event you submit is checked online and goes live on drivers' maps as soon as it's confirmed. If we can't confirm it, we review it first. You can change times or cancel, and drivers who said they're going get a message. Drivers only see your organisation name.",
   },
   {
     id: 20,
