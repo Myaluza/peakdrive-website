@@ -5,7 +5,7 @@ interface Props {
   variant?: "primary" | "light";
   className?: string;
   /** Where on the page this badge sits, for click attribution (e.g. "hero"). */
-  location?: string;
+  location: string;
   /** Button text. Defaults to the full download wording. */
   label?: string;
   /** Whether to render the download glyph. Off for tight spots like the header. */
@@ -35,7 +35,7 @@ export default function DownloadBadge({
   showIcon = true,
 }: Props) {
   const variantClass = variant === "light" ? "btn-light" : "btn-primary";
-  const onClick = useDownloadClick(location ?? "unknown");
+  const onClick = useDownloadClick(location);
   if (!site.downloadsOpen) {
     return <span className={`btn btn-soon ${className ?? ""}`}>Coming soon</span>;
   }

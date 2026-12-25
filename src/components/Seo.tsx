@@ -19,7 +19,8 @@ export default function Seo({ title, description, path }: SeoProps) {
   const imageAlt = `${site.appName} logo with the words ${site.tagline}`;
 
   return (
-    <Head>
+    // At once, so a page view carries the title of the page it's for.
+    <Head defer={false}>
       <title>{title}</title>
       <meta name="description" content={desc} />
       <link rel="canonical" href={canonical} />

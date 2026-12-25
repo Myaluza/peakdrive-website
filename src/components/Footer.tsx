@@ -65,7 +65,9 @@ export default function Footer() {
         <p className="site-footer__notice">Registered office: {site.registeredAddress}.</p>
 
         <div className="site-footer__bottom">
-          <span>
+          {/* The built page keeps its year until the next upload. Without this, React throws the
+              whole page away in January and draws it again. */}
+          <span suppressHydrationWarning>
             © {year} {site.legalName} (Reg. {site.registrationNumber}). All rights reserved.
           </span>
           <span>Made for South African e-hailing drivers.</span>

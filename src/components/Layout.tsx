@@ -1,12 +1,12 @@
 import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import { initAnalytics, trackPageView } from "../analytics";
 
 /** App shell: skip link, sticky header, routed page, footer. */
 export default function Layout() {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
 
   // Load GA4 once (no-op unless configured). Declared before the page-view effect
   // so the gtag shim exists when the first page_view fires.
@@ -20,19 +20,6 @@ export default function Layout() {
     trackPageView(pathname);
   }, [pathname]);
 
-  // Scroll to top on navigation, but honour in-page hash anchors.
-  useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash);
-      if (el) {
-        // "auto" follows the CSS: smooth, unless the visitor asks for less motion.
-        el.scrollIntoView({ behavior: "auto" });
-        return;
-      }
-    }
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
-
   return (
     <>
       <a className="skip-link" href="#main">
@@ -43,6 +30,9 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {/* Opens a page at its top or at the section in the link, and goes Back to where the
+          visitor was. */}
+      <ScrollRestoration />
     </>
   );
 }
