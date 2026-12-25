@@ -1,6 +1,10 @@
 # Weekly dependency updates, grouped so they arrive as one PR per ecosystem.
 # CI (including `npm audit`) runs on each; merge only when it's green, since a
 # merge to main uploads the site.
+#
+# TypeScript's next major waits for typescript-eslint, which can't be installed
+# beside TypeScript 7 (December 2026). @types/node stays on the major of the
+# Node that builds the site (`node-version` in the workflows).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -8,6 +12,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       npm:
         patterns: ["*"]
