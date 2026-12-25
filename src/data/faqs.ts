@@ -44,7 +44,7 @@ export const faqs: Faq[] = [
     id: 4,
     question: 'What does "I\'m going" do?',
     answer:
-      "It adds you to the count on that event, and every other driver sees it. That's deliberate. If twelve drivers have already said they're heading to one venue, you're joining a queue — and you'll usually do better at the quieter event three kilometres away. About 30 minutes before the busy window starts, we send you a reminder in place of the alert an hour before it ends, even if your alert settings would skip that event. Quiet hours still apply. Tap it again to remove yourself.",
+      "It adds you to the count on that event, and every other driver sees it. That's deliberate. If twelve drivers have already said they're heading to one venue, you're joining a queue — and you'll usually do better at the quieter event three kilometres away. About 30 minutes before the busy window starts, we send you a reminder in place of the alert an hour before it ends, even if your alert settings would skip that event. If our team changes that event's date, time or place, or takes it off the map, we send you a message too. Quiet hours still apply. Tap it again to remove yourself.",
   },
   {
     id: 5,
