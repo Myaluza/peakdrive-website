@@ -138,7 +138,9 @@ export default function Privacy() {
               <td>
                 To show other drivers how many are heading to the same place, so you can judge
                 whether an event is worth the drive. Other drivers, and the organiser of an event
-                listed by its organiser, see only the count, never who.
+                listed by its organiser, see only the count, never who. We also use it to remind you
+                before that event gets busy, and to tell you if our team changes its date, time or
+                place, or takes it off the map.
               </td>
             </tr>
             <tr>
@@ -571,8 +573,10 @@ export default function Privacy() {
       <p>Specific periods, where we can state one:</p>
       <ul>
         <li>
-          <strong>Events and the record of alerts sent about them</strong> — deleted once the event
-          is more than 7 days past.
+          <strong>
+            Events, &quot;I&apos;m going&quot; declarations, and the record of alerts about them
+          </strong>{" "}
+          — deleted once the event is more than 7 days past.
         </li>
         <li>
           <strong>Your stored approximate position</strong> — held only while Location is on. It is
