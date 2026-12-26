@@ -81,9 +81,10 @@ export default function Privacy() {
               <td>
                 To centre the map on you and show nearby busy circles, to work out how long you'd
                 need to reach an event so an event alert arrives in time to be useful, and — with
-                Safety while driving on — to warn you about hotspots and danger near you. We keep
-                only your latest approximate position — never a history of where you've been — and
-                it is deleted the moment you switch Location off, or after 7 days without an update.
+                Safety while driving on — to warn you about hotspots and danger near you and tell
+                you as an event near you gets busy. We keep only your latest approximate position —
+                never a history of where you've been — and it is deleted the moment you switch
+                Location off, or after 7 days without an update.
               </td>
             </tr>
             <tr>
@@ -486,9 +487,10 @@ export default function Privacy() {
         30 seconds, while a notification shows the whole time. On your phone, it is used to warn you
         when you enter a hijacking hotspot. It also keeps the stored approximate position described
         above up to date — refreshed when you&rsquo;ve moved about 2 km or every 30 minutes — so
-        danger warnings from other drivers reach you on the road. Nothing else is sent or kept: no
-        route, no trail and no history. Turn it off in Safety at any time; switching Location off,
-        removing the &ldquo;Allow all the time&rdquo; permission or signing out turns it off too.
+        danger warnings from other drivers, and the alert as an event near you gets busy, reach you
+        on the road. Nothing else is sent or kept: no route, no trail and no history. Turn it off in
+        Safety at any time; switching Location off, removing the &ldquo;Allow all the time&rdquo;
+        permission or signing out turns it off too.
       </p>
       <p>What that does and doesn't mean:</p>
       <ul>
