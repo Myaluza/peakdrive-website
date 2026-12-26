@@ -106,13 +106,13 @@ jobs:
         run: |
           half="early"
           if [ "$(date -u +%H)" -ge 12 ]; then half="late"; fi
-          name="day-$(date -u +%d)-$half"
           for part in roles schema data; do
             file="backup/$part.sql.gz.age"
+            name="day-$(date -u +%d)-$half-$part.sql.gz.age"
             response="$(curl -sS --max-time 120 --retry 2 \
               -H "Authorization: cpanel $CPANEL_USERNAME:$CPANEL_TOKEN" \
-              -F "file-1=@$file;filename=$name-$part.sql.gz.age" \
-              "https://phandadrive.co.za:2083/execute/Fileman/upload_files?dir=phanda-backups/$name&overwrite=1&permissions=0600")"
+              -F "file-1=@$file;filename=$name" \
+              "https://phandadrive.co.za:2083/execute/Fileman/upload_files?dir=phanda-backups&overwrite=1&permissions=0600")"
             # The size as stored there has to be the size here.
             if ! jq -e --argjson size "$(stat -c %s "$file")" \
               '.status == 1 and .data.failed == 0 and (.data.uploads[0].size | tonumber) == $size' <<< "$response" > /dev/null; then
@@ -120,7 +120,7 @@ jobs:
               jq -c '.errors // .data // .' <<< "$response" || head -c 300 <<< "$response"
               exit 1
             fi
-            echo "stored phanda-backups/$name/$name-$part.sql.gz.age"
+            echo "stored phanda-backups/$name"
           done
 
       # The backend looks at this every five minutes. Without a backup for a day and a

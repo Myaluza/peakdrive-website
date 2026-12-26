@@ -167,8 +167,9 @@ backend's bot descriptions.
 same hosting, in `phanda-backups`, next to `public_html` and not in it, so no web address
 leads there. It's in this repo because GitHub runs a public repo's jobs for free.
 
-- **One folder per half day**, such as `day-27-early` and `day-27-late` (before and after
-  14:00 in South Africa). Each replaces last month's, so there is always about a month of them.
+- **Three files per half day,** such as `day-27-early-data.sql.gz.age`: early is before 14:00
+  in South Africa, late is after it. They replace last month's, so there is always about a
+  month of them.
 - **Encrypted.** Only the holder of the private key can open one. How to restore:
   `supabase/BACKUP-RESTORE.md` in the app's repo.
 - **The log is public.** No step may print a row or the connection string.
