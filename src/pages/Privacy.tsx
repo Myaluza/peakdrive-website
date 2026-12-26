@@ -335,15 +335,14 @@ export default function Privacy() {
           <strong>Sentry</strong> — crash and error reporting.
         </li>
         <li>
-          <strong>Cyber Circuit</strong> — hosting for this website and our support email, and
-          storage for encrypted backups of our database. It receives the standard request details
-          any website sees (your IP address, browser and the page requested), and any emails you
-          send us.
+          <strong>Cyber Circuit</strong> — hosting for this website and our support email. It
+          receives the standard request details any website sees (your IP address, browser and the
+          page requested), and any emails you send us.
         </li>
         <li>
-          <strong>GitHub</strong> and <strong>Google Drive</strong> — GitHub makes those backups,
-          and both store copies of them. The backups include account data. They are kept for up to
-          90 days and then deleted.
+          <strong>GitHub</strong> and <strong>Google Drive</strong> — GitHub makes encrypted backups
+          of our database, and both store copies of them. The backups include account data. They are
+          kept for up to 90 days and then deleted.
         </li>
         <li>
           <strong>Expo</strong> — push notification relay for older versions of the app. It receives
@@ -689,9 +688,8 @@ export default function Privacy() {
         on these recipients being bound by laws or agreements that provide protection substantially
         similar to POPIA — the European Union's data protection regime (GDPR) offers a comparable
         standard — and we transfer only the limited data described in this policy. This website is
-        hosted by Cyber Circuit on a server in Germany, where our encrypted database backups are
-        stored too. Copies of them are stored with GitHub and on Google Drive, which may process
-        data in the United States and elsewhere.
+        hosted by Cyber Circuit on a server in Germany. Our encrypted database backups are stored
+        with GitHub and on Google Drive, which may process data in the United States and elsewhere.
       </p>
 
       <h2 id="changes">17. Changes to this policy</h2>

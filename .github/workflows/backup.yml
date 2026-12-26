@@ -1,10 +1,10 @@
-# Backs up Phanda's database twice a day and keeps a month of backups at Cyber Circuit.
+# Backs up Phanda's database twice a day and keeps two months of backups in Google Drive.
 #
 # It lives here because this repo is public, and GitHub runs a public repo's jobs for
 # free. The app's repo is private: when GitHub's billing stopped its jobs in December
 # 2026, the backups stopped with them.
 #
-# This job's log is public too, so no step may print a row or the connection string.
+# This job's log is public too, so no step may print a row, the connection string or a key.
 # Every file is encrypted before it leaves GitHub's computer, and only the holder of
 # the private key can open it.
 #
@@ -23,7 +23,8 @@ concurrency:
   group: backup
   cancel-in-progress: false
 
-permissions: {}
+permissions:
+  contents: read
 
 defaults:
   run:
@@ -33,12 +34,19 @@ jobs:
   backup:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Holds SUPABASE_DB_URL and gives it to main only, never to another branch.
+    # Holds the secrets and gives them to main only, never to another branch.
     environment: backup
     env:
       # The public half of the key. It can only lock.
       AGE_RECIPIENT: age1lp0zfdckepsn6ftje2fuhw57a76re6fwfp4z3fzcla2k2gzyhygs6dcvq2
     steps:
+      # Both actions are a commit, not a tag, because this job sees the database password.
+      - name: Get scripts/backup
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts/backup
+          persist-credentials: false
+
       # GitHub hides the whole connection string by itself. This also hides the
       # password in it, as it's written there and as it's typed.
       - name: Hide the password
@@ -50,7 +58,6 @@ jobs:
           echo "::add-mask::$password"
           echo "::add-mask::$(printf '%b' "${password//%/\\x}")"
 
-      # A commit, not a tag, because this job sees the database password.
       - name: Install the Supabase CLI
         uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         with:
@@ -93,35 +100,15 @@ jobs:
           done
           (cd backup && sha256sum *)
 
-      # cPanel's upload API, as in deploy.yml, but beside public_html instead of in it,
-      # so no web address leads there.
-      #
-      # Each backup replaces the one from the same day last month. So none gets older
-      # than about two months, where the Privacy policy promises at most 90 days, and
-      # nothing ever has to be deleted.
-      - name: Upload to Cyber Circuit
+      # The key only reaches files this job made. scripts/backup/set-drive-key.mjs put it
+      # here, and does so again if Google ever stops accepting it.
+      - name: Store in Google Drive
         env:
-          CPANEL_USERNAME: ${{ secrets.CPANEL_USERNAME }}
-          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
-        run: |
-          half="early"
-          if [ "$(date -u +%H)" -ge 12 ]; then half="late"; fi
-          for part in roles schema data; do
-            file="backup/$part.sql.gz.age"
-            name="day-$(date -u +%d)-$half-$part.sql.gz.age"
-            response="$(curl -sS --max-time 120 --retry 2 \
-              -H "Authorization: cpanel $CPANEL_USERNAME:$CPANEL_TOKEN" \
-              -F "file-1=@$file;filename=$name" \
-              "https://phandadrive.co.za:2083/execute/Fileman/upload_files?dir=phanda-backups&overwrite=1&permissions=0600")"
-            # The size as stored there has to be the size here.
-            if ! jq -e --argjson size "$(stat -c %s "$file")" \
-              '.status == 1 and .data.failed == 0 and (.data.uploads[0].size | tonumber) == $size' <<< "$response" > /dev/null; then
-              echo "::error title=Backup not stored::Upload failed for $part"
-              jq -c '.errors // .data // .' <<< "$response" || head -c 300 <<< "$response"
-              exit 1
-            fi
-            echo "stored phanda-backups/$name"
-          done
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+        run: node scripts/backup/job.mjs store backup
 
       # The backend looks at this every five minutes. Without a backup for a day and a
       # half, whatever the reason, Sentry emails us.
@@ -131,3 +118,12 @@ jobs:
         run: |
           psql "$DB_URL" -qX -v ON_ERROR_STOP=1 -c \
             "insert into ops.scheduled_call (job, status_code, settled_at) values ('backup', 200, now())"
+
+      # Last, so that trouble here can't pass for a missing backup.
+      - name: Delete backups older than 60 days
+        env:
+          DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
+          DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
+          DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+        run: node scripts/backup/job.mjs tidy

@@ -72,6 +72,8 @@ src/
   styles/            theme.css (tokens), global.css, home.css, legal.css
 public/              robots.txt, sitemap.xml, favicon.svg, og-image.png,
                      .htaccess (clean URLs, /download, headers)
+scripts/             check-pages.mjs (looks over the built pages),
+                     backup/ (what backup.yml does in Google Drive, and its key)
 .github/workflows/   ci.yml (quality gate on PRs), deploy.yml (upload from main),
                      backup.yml (the app's database, twice a day)
 ```
@@ -163,20 +165,21 @@ backend's bot descriptions.
 
 ## Database backup
 
-`.github/workflows/backup.yml` backs up the app's database twice a day and stores it on the
-same hosting, in `phanda-backups`, next to `public_html` and not in it, so no web address
-leads there. It's in this repo because GitHub runs a public repo's jobs for free.
+`.github/workflows/backup.yml` backs up the app's database twice a day and stores it in
+Google Drive. It's in this repo because GitHub runs a public repo's jobs for free. Don't
+move the backups to the website's hosting: Cyber Circuit's terms forbid storing them there.
 
-- **Three files per half day,** such as `day-27-early-data.sql.gz.age`: early is before 14:00
-  in South Africa, late is after it. They replace last month's, so there is always about a
-  month of them.
+- **A folder for each backup,** named after its time in UTC, such as `2026-12-27T0137`. They
+  are in "Phanda automatic backups", in the Drive of the account that owns Phanda, and are
+  deleted after 60 days. You can move or rename that folder, but don't delete it.
 - **Encrypted.** Only the holder of the private key can open one. How to restore:
   `supabase/BACKUP-RESTORE.md` in the app's repo.
-- **The log is public.** No step may print a row or the connection string.
-- **It needs one more secret,** `SUPABASE_DB_URL`, in the environment `backup`, which only
-  gives it to `main`. `scripts/set-db-secret.sh` in the app's repo puts it there.
+- **The log is public.** No step may print a row, the connection string or a key.
+- **It needs five secrets** in the environment `backup`, which only gives them to `main`.
+  `scripts/set-db-secret.sh` in the app's repo sets `SUPABASE_DB_URL`, and
+  `node scripts/backup/set-drive-key.mjs` here sets the four that start with `DRIVE_`.
 - **If it stops,** GitHub emails about a failed run, and the backend's alarm (Sentry) emails
   after a day and a half without a backup. GitHub pauses scheduled jobs in a repo without a
   commit for 60 days: Actions → Database backup → Enable workflow.
-- **If you ever stop it for good,** delete `phanda-backups` within 90 days. The Privacy
-  policy promises that no backup gets older than that.
+- **If you ever stop it for good,** delete "Phanda automatic backups" within 30 days. The
+  Privacy policy promises that no backup gets older than 90 days.

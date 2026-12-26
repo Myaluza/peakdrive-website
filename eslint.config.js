@@ -36,7 +36,7 @@ export default tseslint.config(
   },
   {
     // Config files and build scripts run in Node, not the browser.
-    files: ["*.config.{js,ts}", "scripts/**/*.{js,mjs}"],
+    files: ["*.config.{js,ts}", "{scripts,test}/**/*.{js,mjs}"],
     languageOptions: { globals: globals.node },
   },
   prettier,
