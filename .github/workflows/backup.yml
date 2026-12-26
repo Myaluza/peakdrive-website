@@ -1,0 +1,133 @@
+# Backs up Phanda's database twice a day and keeps a month of backups at Cyber Circuit.
+#
+# It lives here because this repo is public, and GitHub runs a public repo's jobs for
+# free. The app's repo is private: when GitHub's billing stopped its jobs in December
+# 2026, the backups stopped with them.
+#
+# This job's log is public too, so no step may print a row or the connection string.
+# Every file is encrypted before it leaves GitHub's computer, and only the holder of
+# the private key can open it.
+#
+# What a backup holds and how to restore one: supabase/BACKUP-RESTORE.md in the app's
+# repo.
+name: Database backup
+
+on:
+  schedule:
+    # 03:37 and 15:37 in South Africa. GitHub starts these late, sometimes by hours.
+    - cron: "37 1 * * *"
+    - cron: "37 13 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Holds SUPABASE_DB_URL and gives it to main only, never to another branch.
+    environment: backup
+    env:
+      # The public half of the key. It can only lock.
+      AGE_RECIPIENT: age1lp0zfdckepsn6ftje2fuhw57a76re6fwfp4z3fzcla2k2gzyhygs6dcvq2
+    steps:
+      # GitHub hides the whole connection string by itself. This also hides the
+      # password in it, as it's written there and as it's typed.
+      - name: Hide the password
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          password="${DB_URL#*://*:}"
+          password="${password%@*}"
+          echo "::add-mask::$password"
+          echo "::add-mask::$(printf '%b' "${password//%/\\x}")"
+
+      # A commit, not a tag, because this job sees the database password.
+      - name: Install the Supabase CLI
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          # Pinned, so a new CLI can't change what a backup holds. Dependabot can't
+          # raise this one.
+          version: 3.5.0
+
+      # Three dumps, because one doesn't hold everything: roles belong to the whole
+      # server, and the schema comes without rows.
+      - name: Dump roles, schema and data
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir backup
+          taken="-- Taken $(date -u +%Y-%m-%dT%H:%MZ)"
+          { echo "$taken"; supabase db dump --db-url "$DB_URL" --role-only; } > backup/roles.sql
+          { echo "$taken"; supabase db dump --db-url "$DB_URL"; } > backup/schema.sql
+          { echo "$taken"; supabase db dump --db-url "$DB_URL" --data-only; } > backup/data.sql
+
+      # A dump can fail and still look fine until the day it's needed. These are the
+      # tables nothing else can rebuild.
+      - name: Check that nothing is missing
+        run: |
+          fail() { echo "::error title=Backup incomplete::$1"; exit 1; }
+          [ "$(wc -c < backup/schema.sql)" -ge 10000 ] || fail "The schema dump is almost empty."
+          for t in events profiles push_tokens plus_payments plus_subscriptions plus_grants credit_transactions safety_contacts; do
+            grep -q "^CREATE TABLE .*\"public\"\.\"$t\"" backup/schema.sql || fail "$t is missing from the schema dump."
+          done
+          for t in events profiles; do
+            grep -q "^INSERT INTO \"public\"\.\"$t\"" backup/data.sql || fail "$t has no rows in the data dump."
+          done
+
+      - name: Compress and encrypt
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq age > /dev/null
+          for part in roles schema data; do
+            gzip -9 -c "backup/$part.sql" | age -r "$AGE_RECIPIENT" -o "backup/$part.sql.gz.age"
+            rm "backup/$part.sql"
+          done
+          (cd backup && sha256sum *)
+
+      # cPanel's upload API, as in deploy.yml, but beside public_html instead of in it,
+      # so no web address leads there.
+      #
+      # Each backup replaces the one from the same day last month. So none gets older
+      # than about two months, where the Privacy policy promises at most 90 days, and
+      # nothing ever has to be deleted.
+      - name: Upload to Cyber Circuit
+        env:
+          CPANEL_USERNAME: ${{ secrets.CPANEL_USERNAME }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+        run: |
+          half="early"
+          if [ "$(date -u +%H)" -ge 12 ]; then half="late"; fi
+          for part in roles schema data; do
+            file="backup/$part.sql.gz.age"
+            name="day-$(date -u +%d)-$half-$part.sql.gz.age"
+            response="$(curl -sS --max-time 120 --retry 2 \
+              -H "Authorization: cpanel $CPANEL_USERNAME:$CPANEL_TOKEN" \
+              -F "file-1=@$file;filename=$name" \
+              "https://phandadrive.co.za:2083/execute/Fileman/upload_files?dir=phanda-backups&overwrite=1&permissions=0600")"
+            # The size as stored there has to be the size here.
+            if ! jq -e --argjson size "$(stat -c %s "$file")" \
+              '.status == 1 and .data.failed == 0 and (.data.uploads[0].size | tonumber) == $size' <<< "$response" > /dev/null; then
+              echo "::error title=Backup not stored::Upload failed for $part"
+              jq -c '.errors // .data // .' <<< "$response" || head -c 300 <<< "$response"
+              exit 1
+            fi
+            echo "stored phanda-backups/$name"
+          done
+
+      # The backend looks at this every five minutes. Without a backup for a day and a
+      # half, whatever the reason, Sentry emails us.
+      - name: Note that it worked
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          psql "$DB_URL" -qX -v ON_ERROR_STOP=1 -c \
+            "insert into ops.scheduled_call (job, status_code, settled_at) values ('backup', 200, now())"
