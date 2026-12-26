@@ -92,7 +92,7 @@ export const faqs: Faq[] = [
     id: 12,
     question: "Why does the app need my location?",
     answer:
-      "For two things: centring the map on you, and sending the alert as an event gets busy only when you're close by, rather than to the whole city. We store an approximate position only, we never sell it, and switching Location off in Settings deletes what we've stored straight away. If you pin an event when submitting it, that pin is saved with the event so other drivers can find it.",
+      "For three things: centring the map on you, sending the alert as an event gets busy only when you're close by, rather than to the whole city, and warning you about danger near you. We store an approximate position only, we never sell it, and switching Location off in Settings deletes what we've stored straight away. If you pin an event when submitting it, that pin is saved with the event so other drivers can find it.",
   },
   {
     id: 13,
@@ -176,7 +176,7 @@ export const faqs: Faq[] = [
     id: 27,
     question: "What is Safety while driving?",
     answer:
-      "A switch in Safety that lets Phanda use your location in the background, even when the app is closed, so it can warn you when you drive into a hijacking hotspot, and so warnings about danger other drivers confirm within 3 km reach you on the road. It's off until you turn it on, and a notification shows the whole time it's running. Your position is rounded to about 1 km before it leaves your phone, and Phanda keeps one position for your phone, never a trail. Turn it off in Safety at any time; switching Location off or signing out turns it off too. Some phones stop apps in the background to save battery, so the setup screen shows how to keep it running. It's free for everyone.",
+      "A switch in Safety that lets Phanda use your location in the background, even when the app is closed, for three things: a warning when you drive into a hijacking hotspot, warnings about danger other drivers confirm within 3 km of you, and the alert as an event near you gets busy. It's off until you turn it on, and a notification shows the whole time it's running. Your position is rounded to about 1 km before it leaves your phone, and Phanda keeps one position for your phone, never a trail. Turn it off in Safety at any time; switching Location off or signing out turns it off too. Some phones stop apps in the background to save battery, so the setup screen shows how to keep it running. It's free for everyone.",
   },
   {
     id: 25,
