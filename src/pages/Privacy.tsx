@@ -485,12 +485,14 @@ export default function Privacy() {
         Safety screen; it is off until you do), Phanda reads your location{" "}
         <strong>in the background, even when the app is closed or not in use</strong>, about every
         30 seconds, while a notification shows the whole time. On your phone, it is used to warn you
-        when you enter a hijacking hotspot. It also keeps the stored approximate position described
-        above up to date — refreshed when you&rsquo;ve moved about 2 km or every 30 minutes — so
-        danger warnings from other drivers, and the alert as an event near you gets busy, reach you
-        on the road. Nothing else is sent or kept: no route, no trail and no history. Turn it off in
-        Safety at any time; switching Location off, removing the &ldquo;Allow all the time&rdquo;
-        permission or signing out turns it off too.
+        when you enter a hijacking hotspot, and to tell you when the phone&rsquo;s battery saving
+        stopped Phanda on the road: for that, your phone remembers your latest approximate position
+        itself. It also keeps the stored approximate position described above up to date — refreshed
+        when you&rsquo;ve moved about 2 km or every 30 minutes — so danger warnings from other
+        drivers, and the alert as an event near you gets busy, reach you on the road. Nothing else
+        is sent or kept: no route, no trail and no history. Turn it off in Safety at any time;
+        switching Location off, removing the &ldquo;Allow all the time&rdquo; permission or signing
+        out turns it off too.
       </p>
       <p>What that does and doesn't mean:</p>
       <ul>
