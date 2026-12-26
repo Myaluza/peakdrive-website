@@ -9,16 +9,25 @@
 //     downloads are closed nothing links to /download or the Play listing, and
 //     while they're open the home page does link to /download;
 //   - the Support page shows every FAQ question, and its FAQPage structured
-//     data has one entry per FAQ.
+//     data has one entry per FAQ;
+//   - every page, section and file of ours that it links to or loads exists;
+//   - no script is written into the page: the security policy in .htaccess
+//     blocks those (vite.config.ts moves them into files);
+//   - the sitemap lists it, and /download goes where src/data/site.ts says.
 //
 // Plain Node, no dependencies. Exits 1 with a list of every problem found.
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 
 const read = (path) => readFileSync(path, "utf8");
 const site = read("src/data/site.ts");
 const downloadsOpen = /downloadsOpen:\s*true/.test(site);
 const email = site.match(/supportEmail:\s*"([^"]+)"/)?.[1];
+
+const url = site.match(/\burl:\s*"([^"]+)"/)?.[1];
+const playStoreUrl = site.match(/playStoreUrl:\s*"([^"]+)"/)?.[1];
+const htaccess = existsSync("dist/.htaccess") ? read("dist/.htaccess") : "";
+const download = htaccess.match(/^RewriteRule \^download\/\?\$ (\S+)/m)?.[1];
 
 const pages = ["index", "privacy", "terms", "delete-account", "support", "plus", "404"];
 
@@ -53,6 +62,16 @@ const visibleText = (html) =>
       .replace(/<style[\s\S]*?<\/style>/g, " ")
       .replace(/<[^>]+>/g, " "),
   ).replace(/\s+/g, " ");
+
+/** What's missing at one of our own addresses ("/terms#membership"), if anything is. */
+function missing(address, from) {
+  const [path, id] = address.split("#");
+  if (path === "/download") return download ? null : "no rule for it in .htaccess";
+  const file = path === "" ? from : path === "/" ? "dist/index.html" : `dist${path}`;
+  const found = [file, `${file}.html`].find((f) => existsSync(f) && !statSync(f).isDirectory());
+  if (!found) return "no such page or file";
+  return id && !read(found).includes(` id="${id}"`) ? "no such place on that page" : null;
+}
 
 const problems = [];
 if (!email) problems.push("src/data/site.ts: no supportEmail found");
@@ -91,6 +110,19 @@ for (const page of pages) {
     const link = html.match(/href="[^"]*(\/download|play\.google\.com)[^"]*"/);
     if (link) problems.push(`${file}: links to ${link[0]} while downloads are closed`);
   }
+  const addresses = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map(([, address]) => address);
+  const inFull = [...html.matchAll(/https:\/\/[^"\s<>\\]+/g)].map(([address]) => address);
+  for (const address of new Set([...addresses, ...inFull.filter((a) => a.startsWith(url))])) {
+    const ours = decode(address).replace(url, "") || "/";
+    if (/^[a-z]+:/.test(ours)) continue;
+    const reason = missing(ours, file);
+    if (reason) problems.push(`${file}: ${address}: ${reason}`);
+  }
+  for (const [, attributes] of html.matchAll(/<script\b([^>]*)>/g)) {
+    if (!/\bsrc=|application\/ld\+json/.test(attributes)) {
+      problems.push(`${file}: a script written into the page (the security policy blocks it)`);
+    }
+  }
   if (downloadsOpen && file === "dist/index.html" && !html.includes('href="/download"')) {
     problems.push(`${file}: downloads are open but nothing links to /download`);
   }
@@ -110,6 +142,19 @@ if (existsSync("dist/support.html")) {
       `dist/support.html: FAQPage data has ${ldQuestions} questions, the FAQ has ${questions.length}`,
     );
   }
+}
+
+const sitemap = existsSync("dist/sitemap.xml") ? read("dist/sitemap.xml") : "";
+const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, address]) => address).sort();
+const expected = pages
+  .filter((page) => page !== "404")
+  .map((page) => `${url}/${page === "index" ? "" : page}`)
+  .sort();
+if (listed.join() !== expected.join()) {
+  problems.push(`dist/sitemap.xml: lists ${listed.join(", ")}, expected ${expected.join(", ")}`);
+}
+if (download !== (downloadsOpen ? playStoreUrl : "/")) {
+  problems.push(`dist/.htaccess: /download goes to ${download}, not where src/data/site.ts says`);
 }
 
 if (problems.length > 0) {

@@ -47,6 +47,9 @@ jobs:
       - name: Check the built pages
         run: npm run check:pages
 
+      - name: Test
+        run: npm test
+
       # Uses cPanel's upload API over HTTPS, because the plan has no SSH and FTP
       # logins are refused. Files are only added or replaced, never deleted.
       # Pages go last, so a page never goes up before the files it loads.

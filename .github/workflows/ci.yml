@@ -41,3 +41,7 @@ jobs:
       # names or download links, and the full FAQ (scripts/check-pages.mjs).
       - name: Check the built pages
         run: npm run check:pages
+
+      # Opens each built page in a pretend browser and uses it (test/).
+      - name: Test
+        run: npm test

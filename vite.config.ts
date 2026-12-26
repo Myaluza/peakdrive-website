@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -55,5 +56,14 @@ export default defineConfig({
     // the app hardcodes) and uses `404.html` as the not-found page.
     dirStyle: "flat",
     onFinished: externaliseInlineScripts,
+  },
+  // `npm test` opens the built pages in a pretend browser, so build first.
+  test: {
+    environment: "jsdom",
+    environmentOptions: { jsdom: { url: "https://phandadrive.co.za/" } },
+    setupFiles: "test/setup.ts",
+    testTimeout: 30_000,
+    unstubEnvs: true,
+    restoreMocks: true,
   },
 });

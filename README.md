@@ -40,14 +40,21 @@ npm run lint          # eslint
 npm run format:check  # prettier --check  (CI fails on this)
 npm run format        # prettier --write
 npm run build         # static site -> dist/
+npm run check:pages   # looks over the built pages: text, links, files
+npm test              # opens the built pages in a pretend browser and uses them
 npm run preview       # preview the built site
 ```
 
 CI (`.github/workflows/ci.yml`) runs `format:check`, `lint`, `typecheck`,
-`build` and `check:pages` on every push and PR to `main`. The deploy workflow
-(`.github/workflows/deploy.yml`) runs the same five steps itself before it
-uploads anything, so a commit that fails any of them does not ship. Running
-those five locally is the same gate.
+`build`, `check:pages` and `test` on every push and PR to `main`. The deploy
+workflow (`.github/workflows/deploy.yml`) runs the same six steps itself before
+it uploads anything, so a commit that fails any of them does not ship. Running
+those six locally, in that order, is the same gate.
+
+The tests (`test/`) open each finished page the way a visitor's browser does:
+the built HTML first, then the site's own code takes it over. They fail on any
+error the browser would log, so also when the code draws something other than
+what was built. A new page is tested as soon as it's in `routes.tsx`.
 
 ## Project layout
 
