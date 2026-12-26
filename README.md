@@ -72,7 +72,8 @@ src/
   styles/            theme.css (tokens), global.css, home.css, legal.css
 public/              robots.txt, sitemap.xml, favicon.svg, og-image.png,
                      .htaccess (clean URLs, /download, headers)
-.github/workflows/   ci.yml (quality gate on PRs), deploy.yml (upload from main)
+.github/workflows/   ci.yml (quality gate on PRs), deploy.yml (upload from main),
+                     backup.yml (the app's database, twice a day)
 ```
 
 Every download link goes through `DownloadBadge` (or, for the footer's text
@@ -159,3 +160,22 @@ hashed assets stay on the server until someone clears them.
 If the address changes, update `domain`/`url` in `src/data/site.ts`,
 `public/robots.txt`, `public/sitemap.xml`, the app's `constants/config.ts` and the
 backend's bot descriptions.
+
+## Database backup
+
+`.github/workflows/backup.yml` backs up the app's database twice a day and stores it on the
+same hosting, in `phanda-backups`, next to `public_html` and not in it, so no web address
+leads there. It's in this repo because GitHub runs a public repo's jobs for free.
+
+- **One folder per half day**, such as `day-27-early` and `day-27-late` (before and after
+  14:00 in South Africa). Each replaces last month's, so there is always about a month of them.
+- **Encrypted.** Only the holder of the private key can open one. How to restore:
+  `supabase/BACKUP-RESTORE.md` in the app's repo.
+- **The log is public.** No step may print a row or the connection string.
+- **It needs one more secret,** `SUPABASE_DB_URL`, in the environment `backup`, which only
+  gives it to `main`.
+- **If it stops,** GitHub emails about a failed run, and the backend's alarm (Sentry) emails
+  after a day and a half without a backup. GitHub pauses scheduled jobs in a repo without a
+  commit for 60 days: Actions → Database backup → Enable workflow.
+- **If you ever stop it for good,** delete `phanda-backups` within 90 days. The Privacy
+  policy promises that no backup gets older than that.
