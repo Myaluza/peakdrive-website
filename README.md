@@ -173,7 +173,7 @@ leads there. It's in this repo because GitHub runs a public repo's jobs for free
   `supabase/BACKUP-RESTORE.md` in the app's repo.
 - **The log is public.** No step may print a row or the connection string.
 - **It needs one more secret,** `SUPABASE_DB_URL`, in the environment `backup`, which only
-  gives it to `main`.
+  gives it to `main`. `scripts/set-db-secret.sh` in the app's repo puts it there.
 - **If it stops,** GitHub emails about a failed run, and the backend's alarm (Sentry) emails
   after a day and a half without a backup. GitHub pauses scheduled jobs in a repo without a
   commit for 60 days: Actions → Database backup → Enable workflow.
