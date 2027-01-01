@@ -25,7 +25,7 @@
     "*.{css,json,md}": "prettier --write"
   },
   "dependencies": {
-    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/poppins": "^6.0.0",
     "@fontsource/unbounded": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
